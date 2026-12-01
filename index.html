@@ -152,6 +152,24 @@
   #cn-table td.res .ai { color:#9a8a76; font-weight:400; }
   #cn-table td.res .warn { color:#e14b4a; }
   #cn-sum .lvshort { color:#e14b4a; font-weight:700; }
+  #cn-table td.res .ko1 { display:block; font-family:'Malgun Gothic',sans-serif; font-size:11px; font-weight:400; color:#7a8794; line-height:1.35; }
+  #cn-table tr.mis td.res { background:#fff1f0; }
+  #cn-table tr.mis td.res .ko1 { color:#c62828; font-weight:700; }
+  #cn-table input.lv.mis { border-color:#e14b4a; background:#fff5f5; }
+  #cn-sum .misnote { display:block; color:#b3261e; font-weight:700; background:#fff1f0; border:1.5px solid #f1b4ae; border-radius:8px; padding:7px 10px; margin-bottom:6px; line-height:1.7; }
+  #cn-sum .misnote .why { display:block; font-weight:400; color:#7a4a45; }
+  #cn-sum .misnote button { border:none; background:#c62828; color:#fff; border-radius:7px; font-size:12px; font-weight:800; padding:5px 11px; cursor:pointer; font-family:inherit; margin:3px 6px 0 0; }
+  #mispop { position:fixed; inset:0; z-index:10001; background:rgba(17,20,26,.45); display:flex; align-items:center; justify-content:center; }
+  #mispop .pbox { background:#fff; border-radius:14px; padding:22px 24px 18px; width:520px; max-width:94vw; box-shadow:0 18px 50px rgba(0,0,0,.28); text-align:left; }
+  #mispop .pt { font-size:18px; font-weight:800; color:#b3261e; }
+  #mispop .ps { font-size:13px; color:#555; line-height:1.7; margin-top:8px; }
+  #mispop .plist { margin-top:10px; background:#fff6f5; border:1px solid #f1c9c5; border-radius:9px; padding:9px 11px; font-size:13px; color:#333; line-height:1.9; max-height:170px; overflow:auto; font-family:'Microsoft YaHei','Malgun Gothic',sans-serif; }
+  #mispop .plist .no { color:#c62828; font-weight:700; }
+  #mispop .plist .ok { color:#2e7d3e; font-weight:700; }
+  #mispop .pbtns { margin-top:14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #mispop .pb { border:none; border-radius:9px; font-size:13.5px; font-weight:800; padding:9px 16px; cursor:pointer; font-family:inherit; }
+  #mispop .pb.go { background:#111; color:#fff; }
+  #mispop .pb.later { background:#eef0f3; color:#333; }
   #cn-table input.lv.dup { border-color:#e14b4a; background:#fff5f5; }
   #cn-sum .packnote { color:#8a5a00; background:#fff3c4; border-radius:5px; padding:1px 6px; display:inline-block; margin-top:3px; }
   #cn-paste textarea { width:100%; height:84px; margin-top:8px; border:1.5px solid #e6d3bd; border-radius:8px; padding:7px 8px; font-size:13.5px; font-family:'Microsoft YaHei','Malgun Gothic',sans-serif; }
@@ -835,7 +853,7 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>이미지 생성기 (<span id="ver-now">V1.62</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
+    <h1>이미지 생성기 (<span id="ver-now">V1.63</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
     <p class="desc">엑셀 상품정보 업로드 → 문구 → 이미지 → 저장.<br>상세 780px · 대표 1000×1000 · 모든 문구는 미리보기에서 클릭해 바로 수정할 수 있습니다.</p>
 
     <div class="step first">
@@ -1545,6 +1563,7 @@
       1688옵션명: 한 옵션 안의 단계는 &gt;로, 옵션끼리는 지금처럼 /로 이어집니다. <span style="color:#999">· Enter = 아래 칸으로 이동 (2~3단계 표의 윗 단계 칸은 아래 칸이 비어 있으면 같은 이름을 채움)</span><br>
       <b style="color:#0a63cc">엑셀에 들어갈 이름은 내가 쓰는 칸이 아니라 자동으로 채워지는 칸입니다.</b> 파란 창에서 고른 옵션 &gt; AI가 찾은 이름(회색 (AI)) 순서로 들어가고, 직접 쓴 이름이 있으면 그 이름이 먼저입니다. 빨간 <b>(?)</b> 일 때만 1688에서 복사해 넣어 주세요.<br>
       빨간 <b>(같은 이름)</b>은 서로 다른 줄의 1688 옵션명이 똑같다는 뜻입니다 — 이대로면 1688 에서 한 가지 옵션만 주문되니 줄마다 맞는 이름인지 확인해 주세요.<br>
+      엑셀에 들어갈 이름 아래의 <b>회색 한글</b>은 그 1688 옵션명의 뜻입니다. 빨간 <b>(이름과 다른 옵션)</b>은 줄 이름(예: 퍼플)과 1688 옵션명(예: 渐变绿色 = 그린)이 서로 다른 옵션이라는 뜻입니다 — <b>[이름대로 바꾸기]</b>를 누르면 줄 이름에 맞는 옵션으로 바뀝니다.<br>
       빨간 <b>(단계 부족)</b>은 1688 옵션이 2단계 이상(예: 颜色 → 规格)인데 이름에 끝 단계가 없다는 뜻입니다 — 그대로 두면 쿠플러스에서 <b>매칭필요</b>가 되니 파란 목록에서 끝 단계까지 골라 주세요(원가도 그 옵션 값으로 들어갑니다).<br>
       아래에서 수량을 바꾸면(계산표 줄 선택 · 세트 옵션의 개수 칸 · 구성 조정) 맨 위 <b>구성</b> 칸도 함께 바뀝니다.
       <b>입수를 넣으면 [1688 구매 수량] 칸(주황)에 묶음 수를 적습니다</b> — 개수는 묶음 × 입수로 자동 (6개입 2묶음 = 12개). 개수 칸에 입수보다 작은 수를 적으면 묶음 수로 보고, 배수가 아니면 올려서 맞춥니다 (묶음은 통째로 판매).</p>
@@ -4518,6 +4537,10 @@ function sheetRowsFrom(f, p) {
     const buy = is1688 ? S : "";
     if (is1688) memo.unshift(levelMemo(p, parts));
     dups.forEach((g) => { if (parts.some((pt) => dupHit([g], pt.name, pt.cn))) memo.unshift(`※ 1688 옵션명 중복 — ${g.names.join("·")} 이 같은 옵션(${g.cn}) → 확인`); });
+    if (is1688) parts.forEach((pt) => {   // 12-01: 줄 이름과 다른 옵션을 그대로 적용한 경우
+      const mm = cnMismatch(optMapOf(p), pt.name, pt.cn);
+      if (mm) memo.unshift(`※ 1688 옵션명 확인 — ${pt.name} 줄이 ${mm.have.cn}(${mm.have.ko}) · 이름대로면 ${mm.want.cn}`);
+    });
     return [clean(f.name), comp, color, qty, clean(f.size), clean(f.mat), memo.filter(Boolean).join(" / "), "", "",
             p.url1688 || "", "", is1688 ? parts.map((pt) => pt.cn).filter(Boolean).join(" + ") : "", "",
             buy, T, U, V, is1688 ? (p.shipYuan || 0) : "", buy];   // 배송비는 옵션 줄마다 같은 값
@@ -6700,6 +6723,22 @@ window.openCalcModal = () => {
   caState.packPopShown = false;
   setTimeout(() => packPopCheck(null), 150);   // 수량 단위가 있는 옵션이면 입수 확인 팝업
 };
+/* 12-01: 묶은 옵션의 이름을 고치면 개수는 같은 자리의 이름이 물려받는다 (이름 수가 같을 때 · 아니면 남은 이름은 그대로, 새 이름은 1개).
+   표를 그리기 전에 맞춘다 — 전에는 고치는 구성품이 개수가 없어 표에서 잠깐 빠졌고, 그 사이 1688 옵션명이 옆 줄로 밀렸다 */
+function mixKeySync(st, colors) {
+  if (!st || !st.mixCounts) return;
+  const key = colors.join("/");
+  if (st.mixKey === key) return;
+  const old = String(st.mixKey || "").split("/").filter(Boolean);
+  const same = old.length === colors.length;
+  const keep = {};
+  colors.forEach((k, i) => {
+    const byPos = same && colors.indexOf(old[i]) < 0 && st.mixCounts[old[i]] > 0 ? st.mixCounts[old[i]] : 0;   // 그 자리의 예전 이름이 사라졌으면 그 개수
+    keep[k] = st.mixCounts[k] > 0 ? st.mixCounts[k] : (byPos || 1);
+  });
+  st.mixCounts = keep;
+  st.mixKey = key;
+}
 function caMixSync() {
   const st = cnState(), box = $("#ca-mix-box");
   if (!st || !box) return;
@@ -6712,12 +6751,7 @@ function caMixSync() {
   if (!st.mixCounts) {
     st.mixCounts = evenCounts(colors, Math.max(colors.length, st.sel ? st.sel.n : 0));   // 기본은 옵션마다 1개씩
     st.mixKey = key;
-  } else if (st.mixKey !== key) {   // 옵션 칸을 고쳤으면 남은 구성품은 개수 그대로, 새 구성품만 1개
-    const keep = {};
-    colors.forEach((k) => { keep[k] = st.mixCounts[k] > 0 ? st.mixCounts[k] : 1; });
-    st.mixCounts = keep;
-    st.mixKey = key;
-  }
+  } else mixKeySync(st, colors);   // 옵션 칸을 고쳤으면 개수는 같은 자리 이름이 물려받고, 새 구성품만 1개
   box.style.display = "block";
   renderMixBox(box, colors, st.mixCounts, () => { caCalc(); caCompSync(); },
     (cnt) => `옵션 ${mixOptString(colors, cnt)} · 구성 ${mixCompString(colors, cnt)} (${mixTotal(cnt)}개)`,
@@ -7089,18 +7123,35 @@ function skuApply() {
   const d = skuData(), st = cnState(), sk = skuState();
   if (!d || !st) return;
   const map = cnHost().map;
-  const picked = skuSorted(d).filter((x) => sk.on[skuKey(x)]);
+  let picked = skuSorted(d).filter((x) => sk.on[skuKey(x)]);
   cnGridSave();   // 화면에 입력해 둔 값을 먼저 저장 (그래야 아래에서 넣는 값이 덮이지 않는다)
   const setOpt = (v) => {
     const td = $("#ca-table td.v[data-k=opt]");
     if (td) td.textContent = v;
   };
-  if (!picked.length) { setOpt(sk.orig != null ? sk.orig : ""); st.mix = false; skuRender(); cnGridRender(true); return; }
+  if (!picked.length) { setOpt(sk.orig != null ? sk.orig : ""); st.mix = false; skuRender(); st.cnOffNow = true; cnGridRender(true); st.cnOffNow = false; return; }
   if (sk.orig == null) sk.orig = cnHost().opt;   // 처음 고를 때 원래 옵션을 기억
   const names = [], fb = cnHost().yuan;
   // 옵션 칸에 직접 쓴 이름(블랙도트 등)이 체크한 개수와 같으면 그 이름을 그대로 두고 중국어만 채운다
   const curOpt = cnHost().opt, curNames = curOpt.split("/").map((v) => v.trim()).filter(Boolean);
   const typed = curNames.length === picked.length && curOpt !== (sk.lastApplied || null) ? curNames : null;
+  if (typed) {   // 12-01: 직접 쓴 이름과 짝짓는 순서 — ① 그 줄에 이미 들어 있는 1688 옵션 ② 이름이 가리키는 옵션(AI 짝·사전) ③ 남은 것만 순서대로
+    const pool = picked.slice(), out = typed.map(() => null);
+    const a3 = (x) => normOpt((x.attrs || []).slice(0, 3).join(">"));
+    typed.forEach((nm, j) => {
+      const c = normOpt(cnInfo(st.cn[nm]).cn.filter(Boolean).join(">"));
+      const i = c ? pool.findIndex((x) => x && a3(x) === c) : -1;
+      if (i >= 0) { out[j] = pool[i]; pool[i] = null; }
+    });
+    typed.forEach((nm, j) => {
+      if (out[j]) return;
+      const m = matchOpt(map, nm);
+      const i = m ? pool.findIndex((x) => x && (normOpt(skuKey(x)) === normOpt(m.cn) || normOpt((x.attrs || [])[0]) === normOpt(m.cn))) : -1;
+      if (i >= 0) { out[j] = pool[i]; pool[i] = null; }
+    });
+    const left = pool.filter(Boolean);
+    picked = out.map((x) => x || left.shift());
+  }
   picked.forEach((x, i) => {
     const parts = skuNameParts(d, x);
     let ko = (typed && typed[i]) || skuKo(x, map) || parts.join(" ") || skuKey(x);
@@ -7123,7 +7174,9 @@ function skuApply() {
   setOpt(names.join("/"));
   sk.lastApplied = names.join("/");   // 다음 체크 때 '직접 쓴 이름'과 구분하려고 기억
   skuRender();
+  st.cnOffNow = true;
   cnGridRender(true);   // 방금 넣은 값을 다시 저장하며 덮어쓰지 않게
+  st.cnOffNow = false;
 }
 $("#sku-list").addEventListener("click", (e) => {
   const tr = e.target.closest("tr[data-key]"), sk = skuState();
@@ -7158,6 +7211,7 @@ function caOptTree() {
   const total = st && st.sel ? st.sel.n : 0;
   const colors = optNames(h.opt, h.color);
   let tree;
+  if (st && st.mix && st.mixCounts && colors.length >= 2) mixKeySync(st, colors);   // 12-01: 이름을 고치는 중에도 그 구성품이 표에서 빠지지 않게
   if (st && st.mix && st.mixCounts && colors.length >= 2 && colors.some((k) => st.mixCounts[k] > 0)) {
     tree = [{ name: mixOptString(colors, st.mixCounts), set: true, mix: true,   // 묶은 옵션도 구성품을 가진 옵션 1개
              parts: colors.filter((k) => st.mixCounts[k] > 0).map((k) => ({ name: k, n: st.mixCounts[k], mixCnt: true })) }];
@@ -7186,6 +7240,85 @@ function caOptTree() {
     used[pt.key] = 1;
   }));
   return tree;
+}
+/* 12-01: 1688 옵션명의 한국어 뜻 (AI 짝 > 사전) — 중국어를 못 읽어도 줄 이름과 맞는지 볼 수 있게 */
+function cnKoOf(map, cn) {
+  const full = String(cn || "").trim();
+  if (!full || /\(\?\)$/.test(full)) return null;
+  const lv = full.split(">").map((x) => x.trim()).filter(Boolean);
+  const list = (map || []).filter((m) => m && m.cn && m.ko && normOpt(m.ko) !== normOpt(m.cn));
+  const hit = list.find((m) => normOpt(m.cn) === normOpt(full)) || lv.map((a) => list.find((m) => normOpt(m.cn) === normOpt(a))).find(Boolean);
+  if (hit) return { cn: hit.cn, ko: hit.ko };
+  const tr = lv.map((a) => { const k = optKo(a); return k && k !== a && k !== a.slice(0, 12) ? k : ""; });   // 사전에 있는 단계만
+  return tr.some(Boolean) ? { cn: full, ko: tr.filter(Boolean).join(" ") } : null;
+}
+/* 줄 이름(퍼플)과 1688 옵션명(渐变绿色 = 그라데이션 그린)이 서로 다른 옵션을 가리키는가.
+   값의 뜻이 줄 이름과 통하지 않고, 줄 이름에 딱 맞는 다른 옵션이 하나뿐일 때만 (애매하면 아무 말도 하지 않는다) */
+function cnMismatch(map, name, cn) {
+  const have = cnKoOf(map, cn);
+  const k = normOpt(name);
+  if (!have || k.length < 2) return null;
+  const o0 = normOpt(have.ko);
+  if (o0.includes(k) || k.includes(o0)) return null;
+  const fit = (ko) => { const o = normOpt(ko); return o === k || o.endsWith(k) || o.startsWith(k); };
+  const want = (map || []).filter((m) => m && m.cn && m.ko && fit(m.ko) && normOpt(m.cn) !== normOpt(have.cn));
+  const cns = want.map((m) => normOpt(m.cn)).filter((x, i, a) => a.indexOf(x) === i);
+  return cns.length === 1 ? { have, want: { cn: want[0].cn, ko: want[0].ko } } : null;
+}
+/* 이름과 다른 줄을 이름대로 바꾼다 — 1688 옵션표가 있으면 그 옵션의 단계·원가 그대로, 파란 목록 체크도 함께 옮긴다 */
+function cnFixMismatch() {
+  const st = cnState();
+  if (!st) return 0;
+  cnGridSave();
+  const map = cnHost().map, d = skuData();
+  let n = 0;
+  caOptTree().forEach((o) => o.parts.forEach((pt) => {
+    const info = cnInfo(st.cn[pt.key]);
+    const cur = info.cn.filter(Boolean);
+    const mis = cur.length ? cnMismatch(map, pt.name, cur.join(">")) : null;
+    if (!mis) return;
+    let next = cur.map((a) => (normOpt(a) === normOpt(mis.have.cn) ? mis.want.cn : a));
+    if (next.join(">") === cur.join(">")) next = String(mis.want.cn).split(">").map((x) => x.trim()).filter(Boolean);
+    let price = info.price;
+    if (d) {
+      const hits = d.list.filter((y) => (y.attrs || []).some((a) => normOpt(a) === normOpt(mis.want.cn)));
+      const x = d.list.find((y) => normOpt(skuKey(y)) === normOpt(next.join(">"))) || (hits.length === 1 ? hits[0] : null);
+      if (x) {
+        next = (x.attrs || []).slice(0, 3);
+        if (x.price > 0) price = String(x.price);   // 1688 이 옵션 가격을 줬을 때만 (없으면 그 줄에 적어 둔 원가 그대로)
+        if (st.sku && st.sku.on) {   // 파란 목록 체크도 옮긴다 (다음에 체크를 바꿀 때 예전 옵션이 다시 들어오지 않게)
+          const oldX = d.list.find((y) => normOpt(skuKey(y)) === normOpt(cur.join(">")));
+          if (oldX && st.sku.on[skuKey(oldX)]) { delete st.sku.on[skuKey(oldX)]; st.sku.on[skuKey(x)] = true; }
+        }
+      }
+    }
+    st.cn[pt.key] = { cn: next, price, pack: info.pack, cnt: info.cnt, oq: info.oq };
+    n++;
+  }));
+  if (n) {
+    st.cnLevels = Math.min(3, Math.max(st.cnLevels || 1, ...Object.values(st.cn).map((v) => cnInfo(v).cn.length)));
+    $("#cn-table").innerHTML = "";   // 입력칸 값으로 덮어쓰지 않게 비운 뒤 다시 그림
+    skuRender();
+    cnGridRender();
+  }
+  return n;
+}
+/* 적용할 때 이름과 다른 줄이 남아 있으면 한 번 묻는다 */
+function misPopup(list) {
+  const old = $("#mispop");
+  if (old) old.remove();
+  const p = document.createElement("div");
+  p.id = "mispop";
+  p.innerHTML = `<div class="pbox"><div class="pt">옵션 이름과 1688 옵션명이 다릅니다</div>`
+    + `<div class="ps">이대로 적용하면 엑셀과 1688 주문에 <b>이름과 다른 옵션</b>이 들어갑니다.</div>`
+    + `<div class="plist">${list.map((m) => `<b>${escH(m.name)}</b> 줄 — 지금 <span class="no">${escH(m.have.cn)} (${escH(m.have.ko)})</span> → 이름대로면 <span class="ok">${escH(m.want.cn)} (${escH(m.want.ko)})</span>`).join("<br>")}</div>`
+    + `<div class="pbtns"><button type="button" class="pb go">이름대로 바꾸고 적용</button>`
+    + `<button type="button" class="pb later keep">그대로 적용</button><button type="button" class="pb later back">돌아가기</button></div></div>`;
+  document.body.appendChild(p);
+  const go = (fix) => { p.remove(); const st = cnState(); if (!st) return; if (fix) cnFixMismatch(); st.misOk = true; $("#ca-apply").click(); };
+  p.querySelector(".back").addEventListener("click", () => p.remove());
+  p.querySelector(".keep").addEventListener("click", () => go(false));
+  p.querySelector(".go").addEventListener("click", () => go(true));
 }
 function cnInfo(v) {   // 예전 저장본(배열)도 읽는다
   if (Array.isArray(v)) return { cn: v.slice(), price: "", pack: "", cnt: "", oq: "" };
@@ -7344,8 +7477,9 @@ function cnCarryOver(st, tree) {
   if (!Array.isArray(st.cnLeft)) st.cnLeft = [];
   const hist = st.cnHist || (st.cnHist = {});   // 줄 이름 → 그 값이 거쳐 온 이름들 (맨 앞 = 처음 이름)
   prev.forEach((k) => { if (keys.indexOf(k) < 0 && !has(k)) delete hist[k]; });
+  const off = !!st.cnOffNow;   // 12-01: 파란 목록 체크로 줄이 바뀌는 중 — 사라진 줄의 값을 다른 이름 줄에 넘기지 않는다
   const gone = prev.filter((k) => keys.indexOf(k) < 0 && has(k)).map((k) => {
-    const it = { key: k, val: st.cn[k], names: (hist[k] || []).concat([k]) };
+    const it = { key: k, val: st.cn[k], names: (hist[k] || []).concat([k]), off };
     delete st.cn[k];
     delete hist[k];
     return it;
@@ -7362,9 +7496,12 @@ function cnCarryOver(st, tree) {
     if (j >= 0) give(k, gone.splice(j, 1)[0]); else rest.push(k);
   });
   rest.forEach((k) => {
-    if (gone.length) { give(k, gone.shift()); return; }
-    if (!st.cnLeft.length) return;
-    const j = Math.max(0, st.cnLeft.findIndex((it) => it.names.indexOf(k) >= 0));
+    if (gone.length && !off) { give(k, gone.shift()); return; }
+    // 12-01: 체크를 풀어서 남겨 둔 값(off)은 그 이름으로 불린 적이 있는 줄에만 돌려준다.
+    //        전에는 아무 줄에나 맨 앞 값을 줬다 — 그린을 체크했다 풀고 퍼플을 새로 쓰면 퍼플 줄에 渐变绿色 이 들어갔다 (1996B)
+    let j = st.cnLeft.findIndex((it) => it.names.indexOf(k) >= 0);
+    if (j < 0 && !off) j = st.cnLeft.findIndex((it) => !it.off);
+    if (j < 0) return;
     give(k, st.cnLeft.splice(j, 1)[0]);
   });
   gone.forEach((it) => st.cnLeft.push(it));
@@ -7378,7 +7515,7 @@ function cnGridResult(skipCalc) {
   const rows = cnRowMap();
   const tree = caOptTree();
   let msg = "", packed = false, buyAll = 0, shortRows = 0;
-  const packNotes = [], allRows = [];
+  const packNotes = [], allRows = [], misRows = [], mapR = cnHost().map;
   tree.forEach((o, oi) => {
     const names = [], buys = [], pparts = [];
     let cost = 0, cnts = 0;
@@ -7391,7 +7528,11 @@ function cnGridResult(skipCalc) {
       const shown = vals.length ? vals.join(">") : ph;
       const miss = levelShort(current, shown);
       if (miss) shortRows++;
-      allRows.push({ tr, name: pt.name, shown });
+      const koHit = cnKoOf(mapR, shown), mis = vals.length ? cnMismatch(mapR, pt.name, shown) : null;   // 12-01: 한국어 뜻 · 이름과 다른 옵션
+      tr.classList.toggle("mis", !!mis);
+      lvs.forEach((i) => i.classList.toggle("mis", !!mis));
+      if (mis) misRows.push({ name: pt.name, have: mis.have, want: mis.want });
+      allRows.push({ tr, name: pt.name, shown, ko: koHit && normOpt(koHit.ko) !== normOpt(shown) ? koHit.ko : "", mis });
       tr.querySelector("td.res").innerHTML = (vals.length ? escH(vals.join(">"))
         : (ph ? `<span class="ai">${escH(ph)} (AI)</span>` : `<span class="warn">(?)</span>`))
         + (miss ? ` <span class="warn" title="1688 옵션은 ${escH(skuLevelsOf(current).join(" · "))} 단계인데 이 이름은 ${escH(miss.join("·"))} 단계가 비어 있습니다 — 위 파란 목록에서 고르면 채워집니다">(단계 부족)</span>` : "");
@@ -7458,14 +7599,21 @@ function cnGridResult(skipCalc) {
     r.tr.querySelectorAll("input.lv").forEach((i) => i.classList.toggle("dup", !!g));
     if (g) r.tr.querySelector("td.res").insertAdjacentHTML("beforeend",
       ` <span class="warn" title="${escH(g.names.join(" · "))} 줄의 1688 옵션명이 같습니다 — 이대로면 1688 에서 같은 옵션만 주문됩니다">(같은 이름)</span>`);
+    if (r.mis) r.tr.querySelector("td.res").insertAdjacentHTML("beforeend",
+      ` <span class="warn" title="줄 이름은 ${escH(r.name)} 인데 1688 옵션명은 ${escH(r.mis.have.ko)} 입니다 — 이름대로면 ${escH(r.mis.want.cn)}">(이름과 다른 옵션)</span>`);
+    if (r.ko) r.tr.querySelector("td.res").insertAdjacentHTML("beforeend", `<span class="ko1">${escH(r.ko)}</span>`);   // 한국어 뜻은 맨 아래 줄에
   });
+  if (cnState()) cnState().misRows = misRows;
+  const misNote = misRows.length ? `<span class="misnote">` + misRows.map((m) => `${escH(m.name)} 줄의 1688 옵션명이 ${escH(m.have.cn)} (${escH(m.have.ko)}) 입니다 — 이름대로면 ${escH(m.want.cn)} (${escH(m.want.ko)})`).join("<br>")
+    + `<span class="why">옵션 이름을 고치면 앞에 넣어 둔 1688 옵션명이 그 줄에 그대로 따라옵니다. 이대로 적용하면 1688 에서는 이름과 다른 옵션이 주문됩니다.</span>`
+    + `<button type="button" id="cn-mis-fix">이름대로 바꾸기</button><span style="font-weight:400; color:#7a4a45">일부러 그렇게 넣은 것이면 그대로 두세요</span></span>` : "";
   const dupNote = dupG.map((g) => `<span class="lvshort">${escH(g.names.join(" · "))} ${g.names.length}줄의 1688 옵션명이 같습니다 (${escH(g.cn)}) — 이대로면 1688 에서 같은 옵션만 주문됩니다. 이름을 확인해 주세요. 그대로 적용하면 엑셀 주문참고에 메모가 남습니다.</span><br>`).join("");
   const sm = $("#cn-sum");
   if (sm) {
     const note = msg || (packed && buyAll ? `1688에서는 모두 ${buyAll}묶음만 주문하면 됩니다 (구성 수량 ÷ 입수, 올림)` : "");
     const lv = skuLevelsOf(current);
     const shortNote = shortRows ? `<span class="lvshort">1688 옵션이 ${lv.length}단계(${escH(lv.join(" · "))})인데 ${shortRows}줄은 단계가 모자랍니다 — 위 파란 목록에서 끝 단계까지 고르면 엑셀 이름·원가가 그 옵션으로 채워집니다. 그대로 적용하면 쿠플러스에서 매칭필요가 되고, 엑셀 주문참고에 메모가 남습니다.</span>` : "";
-    sm.innerHTML = dupNote + (cnState() && cnState().cnCarried ? `<span style="color:#0a63cc">옵션 이름이 바뀌어 이전 1688 옵션명을 순서대로 가져왔습니다 — 다르면 그 칸을 비우세요</span>${note ? "<br>" : ""}` : "") + escH(note)
+    sm.innerHTML = misNote + dupNote + (cnState() && cnState().cnCarried ? `<span style="color:#0a63cc">옵션 이름이 바뀌어 이전 1688 옵션명을 순서대로 가져왔습니다 — 다르면 그 칸을 비우세요</span>${note ? "<br>" : ""}` : "") + escH(note)
       + (shortNote ? (note ? "<br>" : "") + shortNote : "")
       + packNotes.map((x) => `<br><span class="packnote">${escH(x)}</span>`).join("");
   }
@@ -7584,6 +7732,11 @@ function packFill(inp) {
   cnGridResult(); caCompSync(); say("수량을");
   return true;
 }
+$("#cn-sum").addEventListener("click", (e) => {   // 12-01: [이름대로 바꾸기]
+  if (!e.target || e.target.id !== "cn-mis-fix") return;
+  const n = cnFixMismatch();
+  if (n) toast(`${n}줄의 1688 옵션명을 줄 이름에 맞는 옵션으로 바꿨습니다`);
+});
 $("#cn-table").addEventListener("input", (e) => {   // 이벤트 객체가 skipCalc 로 넘어가지 않게
   const st = cnState();
   if (e.target.classList.contains("bu")) {   // 1688 구매 수량(묶음 수) → 개수 = 묶음 × 입수
@@ -7677,6 +7830,12 @@ $("#ca-apply").addEventListener("click", () => {
   const per = cnPerOn() ? cnPerPlans() : null;   // 옵션마다 구성 수량을 따로 적은 상품
   if (per && per.some((p) => p.over)) { toast("판매가 2만 원 미만으로 순마진이 나오지 않는 옵션이 있습니다 — 그 옵션의 구성 수량·원가를 확인해 주세요"); return; }
   if (!per && (!st.sel || st.sel.over)) { toast("판매가 2만 원 미만으로 가능한 구성이 없습니다"); return; }
+  {   // 12-01: 줄 이름과 다른 1688 옵션이 들어 있으면 한 번 묻는다 (이름대로 바꾸고 적용 / 그대로 적용 / 돌아가기)
+    const okd = st.misOk;
+    st.misOk = false;
+    cnGridResult(true);
+    if (st.misRows && st.misRows.length && !okd) { misPopup(st.misRows); return; }
+  }
   const tv = (k) => { const td = $(`#ca-table td.v[data-k=${k}]`); return td ? td.textContent.trim() : ""; };
   const colors = optNames(tv("opt"), $("#ca-color").value);
   const useMix = st.mix && colors.length >= 2 && st.mixCounts && mixTotal(st.mixCounts) > 0;
@@ -8263,7 +8422,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.62", APP_BUILD = "202611261145";
+const APP_VER = "V1.63", APP_BUILD = "202612011416";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
