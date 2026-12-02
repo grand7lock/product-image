@@ -152,6 +152,9 @@
   #cn-table td.res .ai { color:#9a8a76; font-weight:400; }
   #cn-table td.res .warn { color:#e14b4a; }
   #cn-sum .lvshort { color:#e14b4a; font-weight:700; }
+  #cn-sum .moqnote { display:inline-block; color:#5b6470; background:#f1f4f8; border-radius:6px; padding:2px 8px; margin-bottom:4px; }
+  #cn-sum .moqnote.short { color:#b45309; font-weight:700; background:#fff3e0; border:1.5px solid #f6c98b; }
+  #sku-note .moq { color:#b45309; font-weight:800; }
   #cn-table td.res .ko1 { display:block; font-family:'Malgun Gothic',sans-serif; font-size:11px; font-weight:400; color:#7a8794; line-height:1.35; }
   #cn-table tr.mis td.res { background:#fff1f0; }
   #cn-table tr.mis td.res .ko1 { color:#c62828; font-weight:700; }
@@ -853,7 +856,7 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>이미지 생성기 (<span id="ver-now">V1.63</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
+    <h1>이미지 생성기 (<span id="ver-now">V1.64</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
     <p class="desc">엑셀 상품정보 업로드 → 문구 → 이미지 → 저장.<br>상세 780px · 대표 1000×1000 · 모든 문구는 미리보기에서 클릭해 바로 수정할 수 있습니다.</p>
 
     <div class="step first">
@@ -4537,6 +4540,7 @@ function sheetRowsFrom(f, p) {
     const buy = is1688 ? S : "";
     if (is1688) memo.unshift(levelMemo(p, parts));
     dups.forEach((g) => { if (parts.some((pt) => dupHit([g], pt.name, pt.cn))) memo.unshift(`※ 1688 옵션명 중복 — ${g.names.join("·")} 이 같은 옵션(${g.cn}) → 확인`); });
+    if (is1688) memo.push(moqMemo(p, isSet ? parts.reduce((t, pt) => t + (pt.units || 0), 0) : (parts[0].units || 0)));   // 12-02: 최소구매수량
     if (is1688) parts.forEach((pt) => {   // 12-01: 줄 이름과 다른 옵션을 그대로 적용한 경우
       const mm = cnMismatch(optMapOf(p), pt.name, pt.cn);
       if (mm) memo.unshift(`※ 1688 옵션명 확인 — ${pt.name} 줄이 ${mm.have.cn}(${mm.have.ko}) · 이름대로면 ${mm.want.cn}`);
@@ -6334,7 +6338,7 @@ async function fetchWithStatus(url, idx, onState) {
   try { return await helperCall("/fetch", { url, user: userName(), idx }); }
   finally { done = true; }
 }
-const HELPER_VER = 1.8;   // 이 앱이 기대하는 수집기 버전 (낮으면 수집기에 업데이트를 시킨다) — 수집기를 고칠 때마다 함께 올릴 것
+const HELPER_VER = 1.9;   // 이 앱이 기대하는 수집기 버전 (낮으면 수집기에 업데이트를 시킨다) — 수집기를 고칠 때마다 함께 올릴 것
 const HELPER_AUTO_VER = 1.6;   // 스스로 새 버전으로 바뀔 수 있는 최소 버전 (이보다 낮으면 직접 설치 안내)
 const HELPER_PROTO = "ktw1688://open";   // 수집기가 켜질 때 스스로 등록해 두는 연결 — 이걸로 웹에서 수집기를 켠다
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -7084,7 +7088,9 @@ function skuRender() {
   const fb = cnHost().yuan;
   const rows = skuSorted(d).map((x) => ({ x, key: skuKey(x), ko: skuKo(x, map), pr: skuPrice(x, fb) }));
   const chosen = rows.filter((r) => st.on[r.key]).length;
-  $("#sku-note").innerHTML = `수집기가 가져온 <b>${d.list.length}개</b> · 옵션명·원가·재고 그대로`;
+  const moqA = moqOf(current), moq0 = moqA >= 2 ? moqA : 0, tiers0 = Array.isArray(d.tiers) ? d.tiers.filter((t) => t && t.begin > 0 && t.price > 0) : [];
+  $("#sku-note").innerHTML = `수집기가 가져온 <b>${d.list.length}개</b> · 옵션명·원가·재고 그대로`
+    + (moq0 ? ` · <span class="moq">최소구매 ${moq0}개</span>` + (tiers0.length ? ` (${tiers0.slice(0, 3).map((t) => `${t.begin}개~ ¥${t.price}`).join(" · ")})` : "") : "");
   $("#sku-instock").classList.toggle("on", !!st.instock);
   const levels = (d.props || []).map((p, j) => {
     const vals = p.values.map((v) => v.name);
@@ -7320,6 +7326,17 @@ function misPopup(list) {
   p.querySelector(".keep").addEventListener("click", () => go(false));
   p.querySelector(".go").addEventListener("click", () => go(true));
 }
+/* 12-02: 1688 최소구매수량(起批量) — 수집기가 수량별 가격표의 가장 작은 수량을 sku1688.moq 로 보낸다 (없으면 0) */
+function moqOf(p) {
+  const d = p && p.sku1688, n = d ? parseInt(d.moq, 10) : 0;
+  return n > 0 ? n : 0;
+}
+/* buy = 판매 단위 1세트의 1688 구매 수량 합. 최소구매보다 적으면 몇 세트 이상 주문해야 하는지도 적는다 (최소구매 1개는 메모하지 않음) */
+function moqMemo(p, buy) {
+  const m = moqOf(p);
+  if (m < 2) return "";
+  return `※ 1688 최소구매 ${m}개` + (buy > 0 && buy < m ? ` — 1세트 구매수량 ${buy}개 → ${Math.ceil(m / buy)}세트 이상 주문` : "");
+}
 function cnInfo(v) {   // 예전 저장본(배열)도 읽는다
   if (Array.isArray(v)) return { cn: v.slice(), price: "", pack: "", cnt: "", oq: "" };
   return { cn: (v && v.cn) ? v.cn.slice() : [], price: (v && v.price) || "", pack: (v && v.pack) || "", cnt: (v && v.cnt) || "", oq: (v && v.oq) || "" };
@@ -7515,7 +7532,7 @@ function cnGridResult(skipCalc) {
   const rows = cnRowMap();
   const tree = caOptTree();
   let msg = "", packed = false, buyAll = 0, shortRows = 0;
-  const packNotes = [], allRows = [], misRows = [], mapR = cnHost().map;
+  const packNotes = [], allRows = [], misRows = [], mapR = cnHost().map, optBuys = [];
   tree.forEach((o, oi) => {
     const names = [], buys = [], pparts = [];
     let cost = 0, cnts = 0;
@@ -7561,6 +7578,7 @@ function cnGridResult(skipCalc) {
       names.push(vals.length ? vals.join(">") : (ph || pt.name));
       pparts.push({ name: pt.name, cn: vals.length ? vals.join(">") : ph, cnt: r.cnt, units: r.units, pack: r.pack });
     });
+    optBuys.push(buys.reduce((x, y) => x + y, 0));   // 12-02: 옵션(엑셀 한 줄)마다 1세트의 1688 구매 수량
     const hd = $(`#cn-table tr.optHead[data-oh="${oi}"]`);
     if (hd) hd.querySelector("td").innerHTML = `<span class="onum">옵션 ${oi + 1}</span>${escH(o.name)} — 옵션 1개 · 구성품 ${o.parts.length}가지${o.mix ? " (한 세트로 묶음)" : ""}`;
     const tot = $(`#cn-table tr[data-tot="${oi}"]`);
@@ -7613,7 +7631,11 @@ function cnGridResult(skipCalc) {
     const note = msg || (packed && buyAll ? `1688에서는 모두 ${buyAll}묶음만 주문하면 됩니다 (구성 수량 ÷ 입수, 올림)` : "");
     const lv = skuLevelsOf(current);
     const shortNote = shortRows ? `<span class="lvshort">1688 옵션이 ${lv.length}단계(${escH(lv.join(" · "))})인데 ${shortRows}줄은 단계가 모자랍니다 — 위 파란 목록에서 끝 단계까지 고르면 엑셀 이름·원가가 그 옵션으로 채워집니다. 그대로 적용하면 쿠플러스에서 매칭필요가 되고, 엑셀 주문참고에 메모가 남습니다.</span>` : "";
-    sm.innerHTML = misNote + dupNote + (cnState() && cnState().cnCarried ? `<span style="color:#0a63cc">옵션 이름이 바뀌어 이전 1688 옵션명을 순서대로 가져왔습니다 — 다르면 그 칸을 비우세요</span>${note ? "<br>" : ""}` : "") + escH(note)
+    const moqN = moqOf(current), moqShort = moqN >= 2 ? optBuys.map((b, i) => ({ b, i })).filter((x) => x.b > 0 && x.b < moqN) : [];
+    const moqNote = moqN < 2 ? "" : (moqShort.length
+      ? `<span class="moqnote short">1688 최소구매 ${moqN}개 — ` + moqShort.map((x) => `${optBuys.length > 1 ? `옵션 ${x.i + 1}: ` : ""}1세트 구매수량이 ${x.b}개라 ${Math.ceil(moqN / x.b)}세트 이상 주문해야 합니다`).join(" · ") + ` · 엑셀 주문참고에 메모가 들어갑니다</span><br>`
+      : `<span class="moqnote">1688 최소구매 ${moqN}개 — 1세트 구매수량이 그 이상이라 1세트부터 주문할 수 있습니다 · 엑셀 주문참고에 메모가 들어갑니다</span><br>`);
+    sm.innerHTML = misNote + dupNote + moqNote + (cnState() && cnState().cnCarried ? `<span style="color:#0a63cc">옵션 이름이 바뀌어 이전 1688 옵션명을 순서대로 가져왔습니다 — 다르면 그 칸을 비우세요</span>${note ? "<br>" : ""}` : "") + escH(note)
       + (shortNote ? (note ? "<br>" : "") + shortNote : "")
       + packNotes.map((x) => `<br><span class="packnote">${escH(x)}</span>`).join("");
   }
@@ -8422,7 +8444,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.63", APP_BUILD = "202612011416";
+const APP_VER = "V1.64", APP_BUILD = "202612030557";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
