@@ -850,6 +850,8 @@
   .exp-hide { display:none !important; }
   #f-med:empty::before { content:"(비워 둔 줄 — 저장 이미지에는 들어가지 않습니다. 문구를 쓰면 다시 나옵니다)"; color:#c4c4c4; font-weight:400; }
   body.exporting .med-row.med-empty { display:none !important; }
+  .sec-tnote .t-med { margin-bottom:0; }
+  .sec-tnote .t-med p { margin-top:0; }
   .ed-h { position:absolute; width:14px; height:14px; background:#0a7cff; border:2px solid #fff; border-radius:3px; box-shadow:0 1px 4px rgba(0,0,0,.3); touch-action:none; }
 </style>
 </head>
@@ -1218,7 +1220,6 @@
           <div class="spec-row"><div class="k">소재</div><div class="v" id="f-mat" contenteditable="true">기재예정</div></div>
           <div class="spec-row"><div class="k">제조국</div><div class="v" contenteditable="true">중국</div></div>
           <div class="spec-row"><div class="k">사용 연령</div><div class="v" id="f-age" contenteditable="true">14세 이상</div></div>
-          <div class="spec-row med-row"><div class="k" style="min-width:0"></div><div class="v" id="f-med" contenteditable="true">본 상품은 의료기기가 아닙니다.</div></div>
         </div>
         <div id="row-kc" style="display:none; margin:44px 48px 0; text-align:left;">
           <div style="display:flex; align-items:center; justify-content:flex-end; gap:26px; border-top:2px solid #e8e8e8; padding-top:34px;">
@@ -1240,6 +1241,7 @@
           <li>직사광선·습기를 피해 보관해 주세요.</li>
           <li>모니터 환경에 따라 실제 색상과 다르게 보일 수 있습니다.</li>
         </ul>
+        <ul class="med-row"><li id="f-med" contenteditable="true">본 상품은 의료기기가 아닙니다.</li></ul>
       </section>
 
       </div><!-- /#page -->
@@ -1989,7 +1991,6 @@ const TOY_TEMPLATE = `
     <tr><td class="k">MATERIAL</td><td id="f-mat" contenteditable="true">기재예정</td></tr>
     <tr><td class="k">ORIGIN</td><td contenteditable="true">중국</td></tr>
     <tr><td class="k">AGE</td><td id="f-age" contenteditable="true">14세 이상</td></tr>
-    <tr class="med-row"><td colspan="2" id="f-med" contenteditable="true">본 상품은 의료기기가 아닙니다.</td></tr>
   </table>
   <div id="row-kc" style="display:none; margin:36px 0 0;">
     <div style="display:flex; align-items:center; justify-content:flex-end; gap:26px;">
@@ -2013,6 +2014,7 @@ const TOY_TEMPLATE = `
   <div class="t-note-item"><span class="n">01</span><span class="tt">사용연령</span><p id="t-n1" contenteditable="true">권장 사용연령을 확인 후 연령에 맞게 사용해 주세요.</p></div>
   <div class="t-note-item"><span class="n">02</span><span class="tt">제품특징</span><p id="t-n2" contenteditable="true">제조 특성상 개체별로 색상·모양에 약간의 차이가 있을 수 있으며, 모니터 환경에 따라 실제 색상과 다르게 보일 수 있습니다.</p></div>
   <div class="t-note-item"><span class="n">03</span><span class="tt">사용안내</span><p id="t-n3" contenteditable="true">사용 후에는 먼지가 붙지 않도록 밀봉해 보관하고, 직사광선과 고온다습한 곳을 피해 주세요.</p></div>
+  <div class="t-note-item med-row t-med"><p id="f-med" contenteditable="true">본 상품은 의료기기가 아닙니다.</p></div>
 </section>`;
 
 const TOY_AI_SLOTS = ["thero", "trow1", "trow2", "trow3", "tp1", "tp2", "play1", "play2", "play3"];
@@ -3505,17 +3507,36 @@ window.restoreSlot = (ev, btn) => {
   toast("제거한 이미지를 복구했습니다");
 };
 
-/* 「본 상품은 의료기기가 아닙니다.」 — 이 줄이 없던 때 만든 상품·작업 파일(.ktw)을 열면 넣어 준다.
-   줄이 이미 있으면(비워 둔 것 포함) 건드리지 않는다. */
+/* 「본 상품은 의료기기가 아닙니다.」 — 12-03: 상세페이지 맨 아래에 둔다
+   기본 = 「사용 전 확인해 주세요」 맨 아래 줄 · 완구 = 「구매 전 주의사항」 맨 아래 · 로켓 = 표시사항 상자 맨 아래
+   이 줄이 없던 때 만든 상품에는 넣어 주고, 예전 자리(Product Info 마지막 줄)에 있는 상품은 열 때 옮긴다.
+   줄을 비워 둔 상품은 비운 채로 옮기고, 옮길 섹션을 숨겨 둔 상품은 문구가 사라지지 않게 그대로 둔다. */
 const MED_TEXT = "본 상품은 의료기기가 아닙니다.";
+function medPut(sec, html) {
+  if (sec.classList.contains("sec-tnote")) sec.insertAdjacentHTML("beforeend", `<div class="t-note-item med-row t-med"><p id="f-med" contenteditable="true">${html}</p></div>`);
+  else sec.insertAdjacentHTML("beforeend", `<ul class="med-row"><li id="f-med" contenteditable="true">${html}</li></ul>`);
+}
 function ensureMedNote() {
   const pg = $("#page");
-  if (!pg || pg.querySelector("#f-med")) return;
-  const age = pg.querySelector("#f-age");
+  if (!pg) return;
+  const cur = pg.querySelector("#f-med");
   if (pg.querySelector(".sec-rkt-title")) {
     const box = pg.querySelector(".rkt-box");
-    if (box) box.insertAdjacentHTML("beforeend", `<div class="rrow med-row"><div class="rv" id="f-med" contenteditable="true" style="color:#888; flex:1;">${MED_TEXT}</div></div>`);
-  } else if (age && age.closest("tr")) {
+    if (!cur && box) box.insertAdjacentHTML("beforeend", `<div class="rrow med-row"><div class="rv" id="f-med" contenteditable="true" style="color:#888; flex:1;">${MED_TEXT}</div></div>`);
+    return;
+  }
+  const sec = pg.querySelector(".sec-caution") || pg.querySelector(".sec-tnote");
+  if (cur) {
+    const row = cur.closest(".spec-row, tr");   // 예전 자리
+    if (!row || !sec || sec.classList.contains("hidden-sec")) return;
+    const html = cur.innerHTML;
+    row.remove();
+    medPut(sec, html);
+    return;
+  }
+  if (sec) { medPut(sec, MED_TEXT); return; }
+  const age = pg.querySelector("#f-age");
+  if (age && age.closest("tr")) {
     age.closest("tr").insertAdjacentHTML("afterend", `<tr class="med-row"><td colspan="2" id="f-med" contenteditable="true">${MED_TEXT}</td></tr>`);
   } else if (age && age.closest(".spec-row")) {
     age.closest(".spec-row").insertAdjacentHTML("afterend", `<div class="spec-row med-row"><div class="k" style="min-width:0"></div><div class="v" id="f-med" contenteditable="true">${MED_TEXT}</div></div>`);
@@ -8444,7 +8465,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.64", APP_BUILD = "202612030557";
+const APP_VER = "V1.64", APP_BUILD = "202612031100";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
