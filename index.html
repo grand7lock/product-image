@@ -858,7 +858,7 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>이미지 생성기 (<span id="ver-now">V1.64</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
+    <h1>이미지 생성기 (<span id="ver-now">V1.65</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
     <p class="desc">엑셀 상품정보 업로드 → 문구 → 이미지 → 저장.<br>상세 780px · 대표 1000×1000 · 모든 문구는 미리보기에서 클릭해 바로 수정할 수 있습니다.</p>
 
     <div class="step first">
@@ -4561,7 +4561,7 @@ function sheetRowsFrom(f, p) {
     const buy = is1688 ? S : "";
     if (is1688) memo.unshift(levelMemo(p, parts));
     dups.forEach((g) => { if (parts.some((pt) => dupHit([g], pt.name, pt.cn))) memo.unshift(`※ 1688 옵션명 중복 — ${g.names.join("·")} 이 같은 옵션(${g.cn}) → 확인`); });
-    if (is1688) memo.push(moqMemo(p, isSet ? parts.reduce((t, pt) => t + (pt.units || 0), 0) : (parts[0].units || 0)));   // 12-02: 최소구매수량
+    if (is1688) memo.push(moqMemo(p, isSet ? parts.reduce((t, pt) => t + (pt.units || 0), 0) : (parts[0].units || 0)));   // 12-02·12-05: 최소구매수량 → 세트 수로 환산해 「최소구매 N개」
     if (is1688) parts.forEach((pt) => {   // 12-01: 줄 이름과 다른 옵션을 그대로 적용한 경우
       const mm = cnMismatch(optMapOf(p), pt.name, pt.cn);
       if (mm) memo.unshift(`※ 1688 옵션명 확인 — ${pt.name} 줄이 ${mm.have.cn}(${mm.have.ko}) · 이름대로면 ${mm.want.cn}`);
@@ -7352,11 +7352,18 @@ function moqOf(p) {
   const d = p && p.sku1688, n = d ? parseInt(d.moq, 10) : 0;
   return n > 0 ? n : 0;
 }
-/* buy = 판매 단위 1세트의 1688 구매 수량 합. 최소구매보다 적으면 몇 세트 이상 주문해야 하는지도 적는다 (최소구매 1개는 메모하지 않음) */
-function moqMemo(p, buy) {
+/* 12-05: buy = 판매 단위 1세트의 1688 구매 수량 합. 1688 최소구매수량을 그 수로 나눈
+   「최소한 몇 세트를 주문해야 하는지」 를 적는다 (작업 문서 주문 참고 칸 → ZOO 원장).
+   예) 1세트 구매 수량 20개 · 최소구매 100개 → 100÷20 = 5 → 「최소구매 5개」
+   환산한 수가 2 이하면(1~2세트로 맞춰지면) 아무것도 적지 않는다. 구매 수량을 모르면 나눌 수 없으니 역시 빈칸. */
+function moqSets(p, buy) {
   const m = moqOf(p);
-  if (m < 2) return "";
-  return `※ 1688 최소구매 ${m}개` + (buy > 0 && buy < m ? ` — 1세트 구매수량 ${buy}개 → ${Math.ceil(m / buy)}세트 이상 주문` : "");
+  if (m < 2 || !(buy > 0)) return 0;
+  return Math.ceil(m / buy);
+}
+function moqMemo(p, buy) {
+  const n = moqSets(p, buy);
+  return n >= 3 ? `최소구매 ${n}개` : "";
 }
 function cnInfo(v) {   // 예전 저장본(배열)도 읽는다
   if (Array.isArray(v)) return { cn: v.slice(), price: "", pack: "", cnt: "", oq: "" };
@@ -7652,10 +7659,15 @@ function cnGridResult(skipCalc) {
     const note = msg || (packed && buyAll ? `1688에서는 모두 ${buyAll}묶음만 주문하면 됩니다 (구성 수량 ÷ 입수, 올림)` : "");
     const lv = skuLevelsOf(current);
     const shortNote = shortRows ? `<span class="lvshort">1688 옵션이 ${lv.length}단계(${escH(lv.join(" · "))})인데 ${shortRows}줄은 단계가 모자랍니다 — 위 파란 목록에서 끝 단계까지 고르면 엑셀 이름·원가가 그 옵션으로 채워집니다. 그대로 적용하면 쿠플러스에서 매칭필요가 되고, 엑셀 주문참고에 메모가 남습니다.</span>` : "";
-    const moqN = moqOf(current), moqShort = moqN >= 2 ? optBuys.map((b, i) => ({ b, i })).filter((x) => x.b > 0 && x.b < moqN) : [];
+    const moqN = moqOf(current);
+    const moqRows = moqN >= 2 ? optBuys.map((b, i) => ({ b, i, n: b > 0 ? Math.ceil(moqN / b) : 0 })) : [];
+    const moqShort = moqRows.filter((x) => x.n >= 2);                              // 1세트로는 모자란 옵션
+    const moqNs = [...new Set(moqRows.filter((x) => x.n >= 3).map((x) => x.n))];    // 엑셀 주문참고에 실제로 적히는 수
+    const moqInto = moqNs.length ? ` · 엑셀 주문참고에 ` + moqNs.map((n) => `「최소구매 ${n}개」`).join(" · ")
+      : ` · 2세트까지는 엑셀 주문참고에 적지 않습니다`;
     const moqNote = moqN < 2 ? "" : (moqShort.length
-      ? `<span class="moqnote short">1688 최소구매 ${moqN}개 — ` + moqShort.map((x) => `${optBuys.length > 1 ? `옵션 ${x.i + 1}: ` : ""}1세트 구매수량이 ${x.b}개라 ${Math.ceil(moqN / x.b)}세트 이상 주문해야 합니다`).join(" · ") + ` · 엑셀 주문참고에 메모가 들어갑니다</span><br>`
-      : `<span class="moqnote">1688 최소구매 ${moqN}개 — 1세트 구매수량이 그 이상이라 1세트부터 주문할 수 있습니다 · 엑셀 주문참고에 메모가 들어갑니다</span><br>`);
+      ? `<span class="moqnote short">1688 최소구매 ${moqN}개 — ` + moqShort.map((x) => `${optBuys.length > 1 ? `옵션 ${x.i + 1}: ` : ""}1세트 구매수량이 ${x.b}개라 ${x.n}세트 이상 주문해야 합니다`).join(" · ") + moqInto + `</span><br>`
+      : `<span class="moqnote">1688 최소구매 ${moqN}개 — 1세트 구매수량이 그 이상이라 1세트부터 주문할 수 있습니다 · 엑셀 주문참고에는 적지 않습니다</span><br>`);
     sm.innerHTML = misNote + dupNote + moqNote + (cnState() && cnState().cnCarried ? `<span style="color:#0a63cc">옵션 이름이 바뀌어 이전 1688 옵션명을 순서대로 가져왔습니다 — 다르면 그 칸을 비우세요</span>${note ? "<br>" : ""}` : "") + escH(note)
       + (shortNote ? (note ? "<br>" : "") + shortNote : "")
       + packNotes.map((x) => `<br><span class="packnote">${escH(x)}</span>`).join("");
@@ -8465,7 +8477,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.64", APP_BUILD = "202612031100";
+const APP_VER = "V1.65", APP_BUILD = "202612050838";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
