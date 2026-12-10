@@ -619,48 +619,50 @@
   .thero-ov [contenteditable] { pointer-events:auto; }
   .t-title { font-size:58px; font-weight:800; letter-spacing:-1.5px; line-height:1.22; color:var(--t-dk1,#0C447C);
        text-shadow:0 2px 16px rgba(255,255,255,.9), 0 0 5px rgba(255,255,255,.95); }
-  .t-catch { font-size:27px; font-weight:800; color:var(--t-ac2,#D4537E); margin-top:18px; text-shadow:0 1px 10px rgba(255,255,255,.95); }
+  /* 12-10: 문구·완구도 상품명(.t-title)만 빼고 모두 키움 — 이 줄부터 구매 전 주의사항까지 */
+  .t-catch { font-size:31px; font-weight:800; color:var(--t-ac2,#D4537E); margin-top:18px; text-shadow:0 1px 10px rgba(255,255,255,.95); }
   .t-badges { margin-top:auto; display:flex; flex-direction:column; gap:12px; align-items:flex-start; }
-  .t-badges div { background:rgba(255,255,255,.93); color:var(--t-dk1,#0C447C); font-size:23px; font-weight:800; padding:11px 24px; border-radius:28px; }
+  .t-badges div { background:rgba(255,255,255,.93); color:var(--t-dk1,#0C447C); font-size:27px; font-weight:800; padding:11px 24px; border-radius:28px; }
   .sec-trow { display:flex; gap:12px; padding:26px 24px 0; }
   .trow-cell { flex:1; text-align:center; }
   .slot-trow { width:100%; height:236px; border-radius:16px; }
-  .trow-cap { font-size:19px; font-weight:800; color:var(--t-ac2,#993556); margin-top:10px; }
+  .trow-cap { font-size:22px; font-weight:800; color:var(--t-ac2,#993556); margin-top:10px; }
   .sec-ticons { display:flex; gap:6px; padding:64px 28px 0; }
   .ticon { flex:1; text-align:center; color:var(--t-ac1,#185FA5); }
   .ticon svg { width:52px; height:52px; }
-  .ticon div { font-size:17px; color:#666; margin-top:8px; font-weight:700; line-height:1.3; }
+  .ticon div { font-size:20px; color:#4d4d4d; margin-top:8px; font-weight:700; line-height:1.3; }
   .t-point { margin-top:84px; padding:56px 48px 60px; text-align:center; }
   .t-point.band1 { background:var(--t-bg2,#FBEAF0); }
-  .t-pill { display:inline-block; color:#fff; font-size:20px; font-weight:800; padding:9px 32px; border-radius:26px; }
-  .t-point h3 { font-size:37px; font-weight:800; letter-spacing:-1px; margin:24px 0 28px; }
+  .t-pill { display:inline-block; color:#fff; font-size:23px; font-weight:800; padding:9px 32px; border-radius:26px; }
+  .t-point h3 { font-size:41px; font-weight:800; letter-spacing:-1px; margin:24px 0 28px; }
   .t-point.band1 h3 { color:var(--t-dk2,#4B1528); }
   .slot-tp { width:100%; height:560px; border-radius:18px; }
-  .t-cap { display:inline-block; background:#fff; border-radius:28px; font-size:22px; font-weight:800; padding:11px 28px; margin-top:22px; color:var(--t-ac2,#993556); }
+  .t-cap { display:inline-block; background:#fff; border-radius:28px; font-size:26px; font-weight:800; padding:11px 28px; margin-top:22px; color:var(--t-ac2,#993556); }
   #t-chips { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  #page #t-chips span { font-size:22px !important; }   /* 예전에 저장한 상품(칩 글자 크기 19 가 태그에 적혀 있음)도 함께 */
   .sec-tplay { margin-top:84px; padding:0 24px; text-align:center; }
-  .sec-tplay h3 { font-size:37px; font-weight:800; letter-spacing:-1px; color:var(--t-dk1,#20714A); margin-bottom:28px; }
+  .sec-tplay h3 { font-size:41px; font-weight:800; letter-spacing:-1px; color:var(--t-dk1,#20714A); margin-bottom:28px; }
   .tplay-row { display:flex; gap:12px; }
   .slot-play { width:100%; height:236px; border-radius:16px; }
-  .tplay-cap { font-size:20px; font-weight:800; margin-top:10px; }
+  .tplay-cap { font-size:23px; font-weight:800; margin-top:10px; }
   .sec-tsize { margin-top:84px; padding:0 48px; text-align:center; }
-  .sec-tsize h3 { font-size:34px; font-weight:800; margin-bottom:26px; }
+  .sec-tsize h3 { font-size:38px; font-weight:800; margin-bottom:26px; }
   .slot-tsize { width:100%; height:560px; border-radius:18px; }
   .tsize-hint { font-size:17px; color:#aaa; margin-top:10px; }
   .t-spec { margin-top:84px; padding:0 48px; }
-  .t-spec h3 { text-align:center; font-size:34px; font-weight:800; margin-bottom:24px; }
-  .t-spec table { width:100%; border-collapse:collapse; font-size:22px; }
-  .t-spec td { padding:14px 6px; border-bottom:2px solid #eee; color:#555; }
-  .t-spec td.k { width:168px; color:#999; font-weight:800; font-size:19px; }
+  .t-spec h3 { text-align:center; font-size:38px; font-weight:800; margin-bottom:24px; }
+  .t-spec table { width:100%; border-collapse:collapse; font-size:26px; }
+  .t-spec td { padding:14px 6px; border-bottom:2px solid #eee; color:#4d4d4d; }
+  .t-spec td.k { width:176px; color:#767676; font-weight:800; font-size:23px; }
   .sec-twarn { margin-top:84px; background:#1d1d1f; padding:54px 48px; text-align:center; }
-  .sec-twarn h3 { color:#fff; font-size:35px; font-weight:800; }
-  .sec-twarn p { color:#bbb; font-size:22px; margin-top:16px; line-height:1.65; }
+  .sec-twarn h3 { color:#fff; font-size:38px; font-weight:800; }
+  .sec-twarn p { color:#bbb; font-size:26px; margin-top:16px; line-height:1.65; }
   .sec-tnote { margin-top:84px; background:#f7f7f7; padding:56px 48px 66px; }
-  .sec-tnote h3 { text-align:center; font-size:33px; font-weight:800; margin-bottom:38px; }
+  .sec-tnote h3 { text-align:center; font-size:36px; font-weight:800; margin-bottom:38px; }
   .t-note-item { margin-bottom:30px; }
-  .t-note-item .n { color:var(--t-ac2,#D4537E); font-weight:800; font-size:23px; }
-  .t-note-item .tt { font-weight:800; font-size:24px; margin-left:10px; }
-  .t-note-item p { color:#4d4d4d; font-size:20px; line-height:1.65; margin-top:10px; }
+  .t-note-item .n { color:var(--t-ac2,#D4537E); font-weight:800; font-size:26px; }
+  .t-note-item .tt { font-weight:800; font-size:27px; margin-left:10px; }
+  .t-note-item p { color:#4d4d4d; font-size:24px; line-height:1.65; margin-top:10px; }
 
   /* ---------- 로켓 이미지 템플릿 ---------- */
   .sec-rkt-title { padding:70px 40px 46px; text-align:center; }
@@ -2327,7 +2329,7 @@ function renderChips() {
     const key = Object.keys(COLOR_MAP).find((k) => pt.includes(k));
     const bg = key ? COLOR_MAP[key] : "#E8E8E8";
     const light = ["#F2F2F2", "#F1E9D9", "#E4D5BC", "#D8E9F2", "#F5C445", "#E8E8E8", "#8FC3EA"].includes(bg);
-    return `<span style="background:${bg}; color:${light ? "#555" : "#fff"}; font-size:19px; font-weight:800; padding:8px 22px; border-radius:22px;">${pt}</span>`;
+    return `<span style="background:${bg}; color:${light ? "#555" : "#fff"}; font-size:22px; font-weight:800; padding:8px 22px; border-radius:22px;">${pt}</span>`;
   }).join("");
 }
 
@@ -8698,7 +8700,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.66", APP_BUILD = "202612101728";
+const APP_VER = "V1.66", APP_BUILD = "202612101951";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
