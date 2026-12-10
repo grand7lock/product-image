@@ -343,19 +343,57 @@
        margin:-18px -18px 8px; padding:16px 18px 10px; border-bottom:1.5px solid #eef1f4; box-shadow:0 6px 10px -8px rgba(0,0,0,.25); }
   #calcmodal .mtitle .ca-top { margin-left:auto; display:flex; gap:6px; }
   #calcmodal .mtitle .ca-top .btn { margin:0; font-size:13px; padding:7px 14px; }
-  /* 주소칸 — 5줄마다 띠·구분선, 왼쪽 1~20 번호 눈금, 10줄 보이고 스크롤, 20줄 넘는 자리는 회색 */
-  #bi-wrap { position:relative; border:1.5px solid #cfd6de; border-radius:8px; overflow:hidden; background:#fff; margin-top:4px; }
+  /* 12-10: 주소칸 — 한 줄마다 [번호][1688 주소][원하는 옵션] · 5줄마다 띠·구분선 · 10줄 보이고 스크롤 */
+  #bi-head { display:flex; align-items:flex-end; font-size:12px; font-weight:800; color:#333; margin-top:4px; text-align:left; }
+  #bi-head .h1 { flex:1; padding:5px 0 3px 46px; }
+  #bi-head .h2 { width:268px; padding:5px 0 3px 0; color:#c25e00; flex:none; }
+  #bi-head .h2 i { font-style:normal; font-weight:400; color:#888; }
+  #bi-clear { border:none; background:none; color:#8a94a0; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; padding:0 2px 3px; text-decoration:underline; }
+  #bi-wrap { border:1.5px solid #cfd6de; border-radius:8px; overflow:hidden; background:#fff; }
   #bi-wrap:focus-within { border-color:#0a7cff; }
-  #bi-wrap textarea { border:none; outline:none; margin:0; resize:none; display:block; width:100%; box-sizing:border-box; padding:0 10px 0 44px; line-height:24px; font-size:13px; font-family:inherit; height:240px; overflow-y:auto; white-space:pre; overflow-x:hidden;
-    background-attachment:local; background-image:
-      linear-gradient(to bottom, transparent 0, transparent 480px, #eceff2 480px),
-      repeating-linear-gradient(to bottom, transparent 0, transparent 118px, #9dbbe6 118px, #9dbbe6 120px),
-      repeating-linear-gradient(to bottom, #fff 0, #fff 120px, #eef4fc 120px, #eef4fc 240px); }
-  #bi-gut { position:absolute; left:0; top:0; width:36px; pointer-events:none; }
-  #bi-gut div { height:24px; line-height:24px; font-size:11px; text-align:right; padding-right:8px; color:#9aa3ad; font-weight:700; border-right:1.5px solid #e3e8ee; box-sizing:border-box; }
-  #bi-gut div.g1 { background:#f6f8fb; }
-  #bi-gut div.g2 { background:#e4edfa; }
-  #bi-gut div.end { border-bottom:2px solid #9dbbe6; color:#1b5fae; }
+  #bi-rows { max-height:330px; overflow-y:auto; }
+  #bi-rows .r { display:flex; align-items:center; height:33px; box-sizing:border-box; border-bottom:1px solid #e9edf2; background:#fff; }
+  #bi-rows .r.g2 { background:#eef4fd; }
+  #bi-rows .r.end { border-bottom:2px solid #9dbbe6; }
+  #bi-rows .r:last-child { border-bottom:none; }
+  #bi-rows .n { width:36px; align-self:stretch; line-height:32px; font-size:11px; text-align:right; padding-right:8px; color:#9aa3ad; font-weight:700; border-right:1.5px solid #e3e8ee; box-sizing:border-box; background:#f6f8fb; flex:none; }
+  #bi-rows .r.g2 .n { background:#e4edfa; }
+  #bi-rows .r.end .n { color:#1b5fae; }
+  #bi-rows input { height:26px; border:1.5px solid #e6e9ee; border-radius:6px; padding:0 9px; font-size:13px; font-family:inherit; box-sizing:border-box; background:#fff; color:#222; margin:0; min-width:0; text-align:left; }
+  #bi-rows input:focus { outline:none; border-color:#0a7cff; }
+  #bi-rows .bu { flex:1; margin:0 8px; }
+  #bi-rows .bo { width:260px; margin-right:8px; flex:none; font-family:'Malgun Gothic','Microsoft YaHei',sans-serif; }
+  #bi-rows .r.has .bu { border-color:#cfd6de; }
+  #bi-rows .r.has .bo { border-color:#e7c9a2; }
+  #bi-rows .r .bo.on { border-color:#f08c1e; background:#fff7ec; color:#b45309; font-weight:800; }
+  #bi-rows input::placeholder { color:#b9b2a6; font-weight:400; font-size:12px; }
+  #bi-groups b.o { color:#c25e00; }
+  /* 적어 둔 옵션으로 선정했을 때 — 수집 완료 창의 주황 상자·초록 줄, 판매가 계산 창 위 안내 */
+  #donepop .pbox.wide { width:560px; }
+  #donepop .pwant { margin-top:10px; background:#fff7ec; border:1.5px solid #f08c1e; border-radius:9px; padding:8px 11px; font-size:12.5px; line-height:1.75; color:#333; }
+  #donepop .pwant b:first-child { color:#c25e00; }
+  #donepop .pbox.wide .plist { max-height:230px; }
+  #donepop .plist .want { margin:0 0 4px 14px; color:#2e9e44; font-weight:800; line-height:1.6; }
+  #wantpop { position:fixed; inset:0; z-index:10001; background:rgba(17,20,26,.45); display:flex; align-items:flex-start; justify-content:center; padding-top:13vh; }
+  #wantpop .wb { background:#fff; border-radius:14px; padding:22px 24px 18px; width:540px; max-width:94vw; box-shadow:0 18px 50px rgba(0,0,0,.28); text-align:left; border-top:6px solid #f08c1e; }
+  #wantpop .wt { font-size:19px; font-weight:800; color:#111; }
+  #wantpop .ws { font-size:13px; color:#555; line-height:1.7; margin-top:8px; }
+  #wantpop .tag { color:#b45309; background:#fff7ec; border:1.5px solid #f08c1e; border-radius:6px; padding:1px 8px; font-weight:800; }
+  #wantpop .wl { margin-top:10px; max-height:232px; overflow:auto; background:#f7f9fc; border:1px solid #e5eaf1; border-radius:9px; }
+  #wantpop table { width:100%; border-collapse:collapse; font-size:13px; }
+  #wantpop td { padding:5px 10px; }
+  #wantpop td.w { font-weight:800; color:#b45309; }
+  #wantpop td.ar { color:#999; padding:5px 0; }
+  #wantpop td.cn { font-weight:800; color:#111; font-family:'Microsoft YaHei','Malgun Gothic',sans-serif; }
+  #wantpop td.cn span { display:block; font-weight:400; color:#777; font-size:11.5px; font-family:inherit; }
+  #wantpop td.pr { color:#1b5fae; font-weight:800; white-space:nowrap; }
+  #wantpop td.st { color:#888; white-space:nowrap; }
+  #wantpop td.ok { color:#2e9e44; font-weight:800; white-space:nowrap; }
+  #wantpop .wmsg { margin-top:12px; background:#fff7ec; border:1.5px solid #f08c1e; border-radius:9px; padding:10px 13px; font-size:15px; font-weight:800; color:#b45309; }
+  #wantpop .wn { font-size:12.5px; color:#666; line-height:1.75; margin-top:8px; }
+  #wantpop .wn b { color:#1b5fae; }
+  #wantpop .wmiss { font-size:12px; color:#8a8f95; line-height:1.7; margin-top:6px; }
+  #wantpop .wok { margin-top:14px; border:none; border-radius:9px; font-size:13.5px; font-weight:800; padding:9px 22px; background:#111; color:#fff; cursor:pointer; font-family:inherit; }
   #bi-count { margin-left:auto; align-self:center; font-size:12px; font-weight:800; color:#1b5fae; background:#eaf2fd; border-radius:999px; padding:2px 10px; }
   #bi-count.over { color:#c62828; background:#fdecec; }
   #bi-groups { font-size:11.5px; color:#6b7580; margin:4px 0 0; text-align:left; word-break:keep-all; }
@@ -483,7 +521,8 @@
   .hero-overlay h1, .hero-overlay .hero-sub { pointer-events:auto; }
   .sec-hero h1 { font-size:52px; font-weight:800; letter-spacing:-1.5px; line-height:1.25; padding:0 40px; }
   #page { word-break:keep-all; overflow-wrap:break-word; }   /* 단어 안에서 자르지 않음 — '펜던트'가 쪼개지지 않게 */
-  .hero-sub { font-size:25px; color:#4d4d4d; line-height:1.7; margin:34px 40px 0; white-space:pre-wrap; }
+  /* 12-10: 모바일에서 글자가 작게 보여 상품명(맨 위 제목)만 빼고 모두 키움 — 이 줄부터 주의사항까지 */
+  .hero-sub { font-size:29px; color:#4d4d4d; line-height:1.7; margin:34px 40px 0; white-space:pre-wrap; }
   /* v1.30: 히어로 글자 뒤 반투명 박스 (글자 위치 이동 시 함께 이동) — 농도 3단계: 기본 진회색 / bs2 옅은 검정 / bs3 중간 회색 */
   .hero-overlay.tb1 h1, .hero-overlay.tb2 h1 { display:inline-block; background:rgba(75,75,75,.66); color:#fff; padding:10px 32px; }
   .hero-overlay.tb2 .hero-sub { display:inline-block; background:rgba(75,75,75,.56); color:#fff; padding:14px 28px; }
@@ -502,9 +541,9 @@
   #page .sec-hero .hero-overlay.hs1 .hero-sub, #page .sec-hero .hero-overlay.hs2 .hero-sub, #page .sec-hero .hero-overlay.hs3 .hero-sub, #page .sec-hero .hero-overlay.hs4 .hero-sub { color:#fff; padding:14px 28px; }
   .hero-overlay.hs1 .hero-sub { background:rgba(75,75,75,.56); }
   .hero-overlay.hs2 .hero-sub { background:rgba(45,45,45,.56); }
-  .hero-overlay.hs3 .hero-sub { background:rgba(110,110,110,.52); }
+  .hero-overlay.hs3 .hero-sub { background:rgba(92,92,92,.60); }
   /* 11-24: 4 옅은 회색 = 문구 박스의 기본값. 문구 박스는 끌 수 없다(모바일에서 글자가 사진에 묻혀 안 보여서 넣는 배경) — 그 이유를 칸에 마우스를 올리면 왼쪽 아래 메모로 보여 준다(저장 이미지에는 없음) */
-  .hero-overlay.hs4 .hero-sub { background:rgba(150,150,150,.50); }
+  .hero-overlay.hs4 .hero-sub { background:rgba(110,110,110,.62); }   /* 12-10: 흰 글자가 흐려 보여 박스만 한 단계 진하게 */
   #page .sec-hero::after { content:"문구 박스는 삭제 안 됨 · 모바일에서 글자가 사진에 묻혀 안 보여서 배경을 넣습니다"; position:absolute; left:10px; bottom:54px; z-index:5; background:rgba(17,17,17,.72); color:#fff; font-size:15px; font-weight:400; line-height:1.3; letter-spacing:0; border-radius:8px; padding:7px 12px; opacity:0; transition:opacity .15s; pointer-events:none; }
   #page section.sec-hero:hover::after { opacity:1; }
   body.exporting #page .sec-hero::after { display:none !important; }
@@ -514,18 +553,18 @@
   .hero-overlay.lh-tight .hero-sub { line-height:1.25; }
 
   .sec-hook { padding-top:88px; text-align:center; }
-  .sec-hook h2, .sec-comp h2, .sec-info h2, .sec-use h2 { font-size:37px; font-weight:800; letter-spacing:-1px; }
-  .hook-body { font-size:23px; color:#4d4d4d; line-height:1.78; margin:30px 48px 46px; white-space:pre-wrap; }
+  .sec-hook h2, .sec-comp h2, .sec-info h2, .sec-use h2 { font-size:41px; font-weight:800; letter-spacing:-1px; }
+  .hook-body { font-size:27px; color:#4d4d4d; line-height:1.78; margin:30px 48px 46px; white-space:pre-wrap; }
 
   .num-block { padding:0 48px; margin-top:96px; }
   .num-block .txt { padding-bottom:30px; }
-  .num-block .num { font-size:44px; font-weight:800; }
+  .num-block .num { font-size:48px; font-weight:800; }
   .num-block .bar { width:44px; height:4px; background:#111; margin:16px 0 24px; }
-  .num-block h3 { font-size:28px; font-weight:800; letter-spacing:-0.8px; line-height:1.38; margin-bottom:14px; }
-  .num-block p { font-size:26px; color:#4d4d4d; line-height:1.62; }
+  .num-block h3 { font-size:32px; font-weight:800; letter-spacing:-0.8px; line-height:1.38; margin-bottom:14px; }
+  .num-block p { font-size:29px; color:#4d4d4d; line-height:1.62; }
 
   .sec-use { padding-top:120px; text-align:center; }
-  .use-sub { font-size:23px; color:#4d4d4d; line-height:1.7; margin:26px 48px 46px; white-space:pre-wrap; }
+  .use-sub { font-size:27px; color:#4d4d4d; line-height:1.7; margin:26px 48px 46px; white-space:pre-wrap; }
   .slot-use { width:100%; height:680px; }
   .slot-use + .slot-use { margin-top:24px; }
   .use-add { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:18px; }
@@ -537,17 +576,18 @@
   .sec-comp .slot-wrap { padding:44px 48px 0; }
   .spec-rows { text-align:left; margin:36px 48px 0; border-top:2px solid #e8e8e8; border-bottom:2px solid #e8e8e8; padding:26px 0; }
   .spec-rows.noborder { border:none; padding:0; }
-  .spec-row { display:flex; margin:9px 0; font-size:23px; line-height:1.5; }
-  .spec-row .k { min-width:130px; font-weight:800; display:flex; align-items:flex-start; }
-  .spec-row .k::before { content:''; width:7px; height:7px; border-radius:50%; background:#111; margin:14px 14px 0 2px; flex:none; }
+  .spec-row { display:flex; margin:9px 0; font-size:27px; line-height:1.5; }
+  .spec-row .k { min-width:150px; font-weight:800; display:flex; align-items:flex-start; }
+  .spec-row .k::before { content:''; width:7px; height:7px; border-radius:50%; background:#111; margin:17px 14px 0 2px; flex:none; }
   .spec-row .v { color:#4d4d4d; flex:1; }
 
   .sec-info { padding-top:88px; text-align:center; }
   .sec-info .spec-rows { margin-top:38px; }
 
   .sec-caution { margin-top:96px; background:#f7f7f7; padding:52px 48px 56px; }
-  .sec-caution h2 { font-size:29px; font-weight:800; text-align:center; margin-bottom:34px; }
-  .sec-caution li { font-size:21px; color:#4d4d4d; line-height:1.55; list-style:none; display:flex; margin:12px 0; }
+  .sec-caution h2 { font-size:32px; font-weight:800; text-align:center; margin-bottom:34px; }
+  #page .sec-comp ~ .sec-tsize h3 { font-size:38px !important; }   /* 기본 템플릿의 Size 제목 — 예전에 저장한 상품(글자 크기가 태그에 적혀 있음)도 함께 */
+  .sec-caution li { font-size:25px; color:#4d4d4d; line-height:1.55; list-style:none; display:flex; margin:12px 0; }
   .sec-caution li::before { content:'·'; font-weight:800; margin-right:10px; }
 
   /* ---------- 이미지 슬롯 공통 ---------- */
@@ -800,7 +840,7 @@
   #ad-users th, #ad-logs th { background:#f7f8fa; position:sticky; top:0; }
   #cb-preview { display:block; margin:10px auto 0; border:1.5px solid #ddd; border-radius:10px; background:#fff; }
   .btn.cbl.active { background:#111; color:#fff; }
-  .opt-name { font-size:24px; font-weight:800; margin-top:14px; }
+  .opt-name { font-size:27px; font-weight:800; margin-top:14px; }
   .opt-cert { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:6px; min-height:44px; }
   .opt-kcno { font-size:17px; color:#4d4d4d; }
   #page #f-kcno { color:#4d4d4d !important; }   /* 예전에 만든 상품(칸에 #808080 이 박혀 있음)도 같은 색으로 */
@@ -1203,7 +1243,7 @@
 
       <section class="sec-tsize" data-sec="사이즈">
         <div class="sec-tools"><button onclick="hideSec(this)">섹션 숨기기</button></div>
-        <h3 style="font-size:34px; font-weight:800; margin-bottom:26px;">Size</h3>
+        <h3 style="font-size:38px; font-weight:800; margin-bottom:26px;">Size</h3>
         <div id="tsize-grid">
           <div class="slot slot-tsize empty" data-slot="tsize"></div>
           <div class="slot slot-tsize empty" data-slot="tsize2" style="display:none;"></div>
@@ -1508,7 +1548,7 @@
   </div>
 </div>
 <div id="bimodal" class="modal">
-  <div class="mbox" style="width:560px; max-width:94vw; max-height:92vh; overflow:auto; position:relative;">
+  <div class="mbox" style="width:800px; max-width:94vw; max-height:92vh; overflow:auto; position:relative;">
     <button id="bi-close" title="닫기" style="position:absolute; top:10px; right:12px; border:none; background:#eef0f3; color:#333; width:32px; height:32px; border-radius:50%; font-size:16px; font-weight:800; cursor:pointer; font-family:inherit;">✕</button>
     <div class="mtitle" style="margin:0 40px 0 0;">1688 가져오기 (최대 20개)</div>
     <p class="msub" id="bi-status">수집기 연결 확인 중...</p>
@@ -1518,11 +1558,9 @@
       <span class="tabhint" id="bi-tabhint">수집기가 1688 페이지를 읽습니다 · 한 줄에 1개, 최대 20개</span>
       <span id="bi-count">0 / 20개</span>
     </div>
-    <div id="bi-wrap">
-      <textarea id="bi-urls" placeholder="1688 상품 주소를 한 줄에 1개씩 붙여넣기&#10;예) https://detail.1688.com/offer/123456789.html"></textarea>
-      <div id="bi-gut"></div>
-    </div>
-    <div id="bi-groups">5개마다 한 묶음 — <b>① 1~5</b> · <b>② 6~10</b> · <b>③ 11~15</b> · <b>④ 16~20</b> · 20개를 넘는 줄(회색 자리)은 가져오지 않습니다</div>
+    <div id="bi-head"><span class="h1">1688 주소</span><span class="h2">원하는 옵션 <i>· 안 적어도 됨</i></span><button type="button" id="bi-clear">모두 지우기</button></div>
+    <div id="bi-wrap"><div id="bi-rows"></div></div>
+    <div id="bi-groups">주소 한 줄마다 <b class="o">옵션 칸이 하나씩</b> 붙어 있습니다 · 여러 개는 <b class="o">/</b> 로 (핑크/블루) · 한국어나 1688 에 적힌 중국어(粉色) 모두 됨 · 색상과 크기처럼 두 단계면 <b class="o">&gt;</b> 로 (粉色&gt;大号) · <b class="o">비워 둔 칸은 지금처럼</b> 가져옵니다<br>주소를 여러 줄 붙여넣으면 줄마다 한 칸씩 채워지고, 작업 문서에서 주소 칸과 옵션 칸을 <b class="o">같이 복사해 붙여넣으면</b> 두 칸에 나뉘어 들어갑니다 · 5개마다 한 묶음(파란 줄) — <b>① 1~5</b> · <b>② 6~10</b> · <b>③ 11~15</b> · <b>④ 16~20</b></div>
     <textarea id="bi-text" rows="6" style="width:100%; display:none;" placeholder="1688 상품 페이지에서 Ctrl+A(전체 선택) → Ctrl+C 복사한 내용을 여기에 붙여넣기 (Ctrl+V)"></textarea>
     <label id="bi-over-row"><input type="checkbox" id="bi-over"> 지금 보고 있는 상품에 덮어쓰기 <span>(새로 추가하지 않음 · 상품번호와 골라 둔 사진·문구는 그대로)</span></label>
     <div style="margin-top:8px; text-align:left;">
@@ -6452,8 +6490,9 @@ async function biStatus() {
   if (rb) rb.addEventListener("click", () => biStatus());
   return p;
 }
-function biSaveRest(list) {
-  try { if (list && list.length) localStorage.setItem("bi_rest", list.join("\n")); else localStorage.removeItem("bi_rest"); } catch (_) {}
+function biSaveRest(list) {   // 남은 줄 — 「주소[탭]원하는 옵션」 으로 적어 둔다 (옵션이 없으면 주소만 · 예전 형식 그대로)
+  const lines = (list || []).map((x) => (typeof x === "string" ? x : x.url + (x.opt ? "\t" + x.opt : "")));
+  try { if (lines.length) localStorage.setItem("bi_rest", lines.join("\n")); else localStorage.removeItem("bi_rest"); } catch (_) {}
 }
 $("#btn-1688-batch").addEventListener("click", () => {
   $("#bimodal").classList.add("open");
@@ -6461,7 +6500,7 @@ $("#btn-1688-batch").addEventListener("click", () => {
   let rest = "";
   try { rest = localStorage.getItem("bi_rest") || ""; } catch (_) {}
   biTabSet("url");
-  if (rest && !$("#bi-urls").value.trim()) { $("#bi-urls").value = rest; $("#bi-start").textContent = "이어서 가져오기"; }
+  if (rest && !biRowEls().some((r) => r.querySelector(".bu").value.trim())) { biRowsSet(rest.split("\n")); $("#bi-start").textContent = "이어서 가져오기"; }
   biCountRefresh();
   biStatus();
 });
@@ -6472,17 +6511,83 @@ $("#bi-folder").addEventListener("click", async () => {
   biStatus();
 });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-/* 주소칸 왼쪽 1~20 번호 눈금 (5줄마다 띠 색이 바뀌고 5·10·15·20 아래 구분선) — 스크롤하면 같이 움직인다 */
-$("#bi-gut").innerHTML = Array.from({ length: 20 }, (_, i) => { const n = i + 1; return `<div class="${Math.ceil(n / 5) % 2 ? "g1" : "g2"}${n % 5 === 0 ? " end" : ""}">${n}</div>`; }).join("");
-$("#bi-urls").addEventListener("scroll", () => { $("#bi-gut").style.transform = `translateY(-${$("#bi-urls").scrollTop}px)`; });
-/* 지금 넣은 주소 개수 — 1688 주소가 든 줄만 센다 · 20개를 넘으면 빨갛게 */
-function biUrlLines() { return $("#bi-urls").value.split("\n").map((v) => v.trim()).filter((v) => /1688\.com/.test(v)); }
+/* 12-10: 주소칸 — 한 줄마다 [번호][1688 주소][원하는 옵션] 20줄 (5줄마다 띠 색이 바뀌고 5·10·15·20 아래 구분선) */
+const BI_OPT_PH = "예) 핑크/블루 — 비워 두면 지금처럼";
+$("#bi-rows").innerHTML = Array.from({ length: 20 }, (_, i) => {
+  const n = i + 1;
+  return `<div class="r${Math.ceil(n / 5) % 2 ? "" : " g2"}${n % 5 === 0 ? " end" : ""}"><div class="n">${n}</div>`
+    + `<input class="bu" type="text" spellcheck="false" autocomplete="off"${n === 1 ? ' placeholder="1688 상품 주소 붙여넣기 — 예) https://detail.1688.com/offer/123456789.html"' : ""}>`
+    + `<input class="bo" type="text" spellcheck="false" autocomplete="off"></div>`;
+}).join("");
+function biRowEls() { return $$("#bi-rows .r"); }
+/* 「주소[탭]옵션」 한 줄 → { url, opt } — 작업 문서에서 두 칸을 같이 복사한 모양 (칸 순서는 상관없다) */
+function biLineParse(line) {
+  const cells = String(line || "").split("\t").map((v) => v.trim());
+  const ui = cells.findIndex((c) => /1688\.com/.test(c));
+  if (ui < 0) return { url: "", opt: "" };
+  return { url: cells[ui], opt: cells.find((c, i) => i !== ui && c && !/^https?:\/\//i.test(c)) || "" };
+}
+/* 주소가 든 줄만 위에서부터 — { url, opt } */
+function biRowsGet() {
+  return biRowEls().map((r) => ({ url: r.querySelector(".bu").value.trim(), opt: r.querySelector(".bo").value.trim() })).filter((x) => /1688\.com/.test(x.url));
+}
+/* 위에서부터 채운다 — 「주소[탭]옵션」 글이나 { url, opt } */
+function biRowsSet(list) {
+  const items = (list || []).map((x) => (typeof x === "string" ? biLineParse(x) : x)).filter((x) => x && x.url);
+  biRowEls().forEach((r, i) => { const it = items[i] || {}; r.querySelector(".bu").value = it.url || ""; r.querySelector(".bo").value = it.opt || ""; });
+  biCountRefresh();
+}
+function biUrlLines() { return biRowsGet().map((x) => x.url); }
+/* 지금 넣은 주소 개수 — 1688 주소가 든 줄만 센다 · 옵션을 적은 칸은 주황으로 */
 function biCountRefresh() {
+  biRowEls().forEach((r) => {
+    const has = /1688\.com/.test(r.querySelector(".bu").value), o = r.querySelector(".bo");
+    r.classList.toggle("has", has);
+    o.classList.toggle("on", !!o.value.trim());
+    o.placeholder = has ? BI_OPT_PH : "";
+  });
   const n = biUrlLines().length, c = $("#bi-count");
   c.textContent = `${n} / 20개`;
   c.classList.toggle("over", n > 20);
 }
-$("#bi-urls").addEventListener("input", biCountRefresh);
+$("#bi-rows").addEventListener("input", biCountRefresh);
+$("#bi-clear").addEventListener("click", () => { if (biRunning) return; biRowsSet([]); biSaveRest([]); $("#bi-start").textContent = "가져오기 시작"; const f = $("#bi-rows .bu"); if (f) f.focus(); });
+/* 여러 줄·여러 칸을 붙여넣으면 그 줄부터 아래로 한 줄씩 나눠 넣는다 */
+$("#bi-rows").addEventListener("paste", (e) => {
+  const inp = e.target.closest("input");
+  if (!inp) return;
+  const txt = String(((e.clipboardData || window.clipboardData) && (e.clipboardData || window.clipboardData).getData("text")) || "").replace(/\r/g, "");
+  if (!/[\n\t]/.test(txt.trim())) return;   // 한 줄·한 칸이면 그 칸에 그대로
+  e.preventDefault();
+  const rows = biRowEls(), start = Math.max(0, rows.indexOf(inp.closest(".r")));
+  const lines = txt.split("\n");
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();   // 시트에서 복사하면 끝에 빈 줄이 붙는다
+  let k = start, cut = 0;
+  if (/1688\.com/.test(txt)) {   // 주소가 들어 있으면: 주소가 든 줄만, 옵션 칸이 같이 왔으면 옵션도
+    lines.map(biLineParse).filter((x) => x.url).forEach((x) => {
+      if (k >= rows.length) { cut++; return; }
+      rows[k].querySelector(".bu").value = x.url;
+      rows[k].querySelector(".bo").value = x.opt;
+      k++;
+    });
+  } else if (inp.classList.contains("bo")) {   // 옵션 칸에 옵션만 여러 줄: 줄 맞춰 아래로 (빈 줄은 빈칸)
+    lines.forEach((ln) => {
+      if (k >= rows.length) { if (ln.trim()) cut++; return; }
+      rows[k].querySelector(".bo").value = (ln.split("\t").map((v) => v.trim()).find(Boolean) || "");
+      k++;
+    });
+  } else { toast("붙여넣은 내용에 1688 주소가 없습니다"); return; }
+  if (cut) toast(`20줄까지만 넣었습니다 — ${cut}줄은 들어가지 않았습니다`);
+  biCountRefresh();
+});
+/* Enter·↓ 는 아랫줄 같은 칸으로, ↑ 는 윗줄로 */
+$("#bi-rows").addEventListener("keydown", (e) => {
+  const inp = e.target.closest("input");
+  if (!inp || e.isComposing || (e.key !== "Enter" && e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+  const rows = biRowEls(), i = rows.indexOf(inp.closest(".r")), to = rows[i + (e.key === "ArrowUp" ? -1 : 1)];
+  e.preventDefault();
+  if (to) to.querySelector(inp.classList.contains("bo") ? ".bo" : ".bu").focus();
+});
 let biTab = "url";   // url = 주소로 · text = 페이지 본문
 function biTabSet(t) {
   biTab = t;
@@ -6548,14 +6653,15 @@ $("#bi-start").addEventListener("click", async () => {
   try { hp = await biStatus(); } finally { biChecking = false; sb.disabled = false; sb.textContent = lbl; }
   if (!hp) return;
   if (hp.cooldown_until && hp.cooldown_until > Date.now()) { toast(`1688 차단 냉각 중입니다 — ${hm(hp.cooldown_until)} 이후 다시 시도해 주세요`); return; }
-  let urls = biUrlLines();
-  if (!urls.length) { toast("1688 상품 주소를 한 줄에 1개씩 붙여넣어 주세요"); return; }
-  if (urls.length > 20) { toast(`주소는 한 번에 20개까지 — 앞 20개만 가져오고 ${urls.length - 20}개는 남겨 둡니다`); urls = urls.slice(0, 20); }
+  let items = biRowsGet();   // 줄마다 { url, opt(원하는 옵션) }
+  if (!items.length) { toast("1688 상품 주소를 한 줄에 1개씩 넣어 주세요"); return; }
+  if (items.length > 20) items = items.slice(0, 20);
   const over = $("#bi-over").checked && !!current;
-  if (over && urls.length > 1) { urls = urls.slice(0, 1); toast("덮어쓰기는 주소 1개만 처리합니다"); }
+  if (over && items.length > 1) { items = items.slice(0, 1); toast("덮어쓰기는 주소 1개만 처리합니다"); }
   const room = 20 - products.length;
   if (room <= 0) { toast("상품이 이미 20개입니다"); return; }
-  if (urls.length > room) { toast(`상품 한도(20개)까지 ${room}개만 처리합니다`); urls = urls.slice(0, room); }
+  if (items.length > room) { toast(`상품 한도(20개)까지 ${room}개만 처리합니다`); items = items.slice(0, room); }
+  const urls = items.map((x) => x.url);
   biRunning = true;
   $("#bi-start").disabled = true; $("#bi-start").textContent = "가져오는 중...";
   const prog = $("#bi-progress");
@@ -6613,24 +6719,25 @@ $("#bi-start").addEventListener("click", async () => {
     const plan = d.priceYuan ? bestPlan(calcPlans(d.priceYuan, d.shipYuan || 0, 0)) : null;
     d._plan = plan; d._mixCounts = null;
     const prod = extractToProduct(d, urls[i]);
+    prod.want = items[i].opt ? { text: items[i].opt } : null;   // 12-10: 주소 옆에 적어 둔 「원하는 옵션」 (덮어쓰기면 예전 것은 지운다)
+    const wn = prod.want ? wantMatch(prod).rows.length : 0;
     const pi = addOrOverwrite(prod, cleanCands((f.images || []).map((im) => ({ u: im.u, kind: im.kind, label: im.label || "" }))), over);
     if (pi < 0) break;
     newIdx.push(pi);
     if (firstNew < 0) firstNew = pi;
     polishProductAI(pi);   // 상품명 다듬기 + 검색태그 (본문 가져오기와 같게)
     added++;
-    row(i, "ok", `완료 — ${prod.name.slice(0, 24)}${f.human ? " (슬라이더 통과)" : ""}${plan ? ` · ${plan.n}개 ${plan.tier.toLocaleString()}원 · 순마진 ${plan.margin.toLocaleString()}원${plan.warn ? " ⚠범위밖" : ""}` : ""}`);
+    row(i, "ok", `완료 — ${prod.name.slice(0, 24)}${f.human ? " (슬라이더 통과)" : ""}${plan ? ` · ${plan.n}개 ${plan.tier.toLocaleString()}원 · 순마진 ${plan.margin.toLocaleString()}원${plan.warn ? " ⚠범위밖" : ""}` : ""}${wn ? ` · 적어 둔 옵션 ${wn}개 선정` : ""}`);
     if (i < urls.length - 1) {
       const w = 5000 + Math.round(Math.random() * 10000);  // 1688 봇 감지 회피: 사람처럼 불규칙한 간격
       row(i + 1, "wait", `대기 ${Math.round(w / 1000)}초 (1688 접속 간격)`);
       await sleep(w);
     }
   }
-  const rest = stopAt >= 0 ? urls.slice(stopAt) : [];
+  const rest = stopAt >= 0 ? items.slice(stopAt) : [];
   for (let j = stopAt + 1; stopAt >= 0 && j < urls.length; j++) row(j, "wait", "보관됨 — [이어서 가져오기]");
   biSaveRest(rest);
-  $("#bi-urls").value = rest.join("\n");
-  biCountRefresh();
+  biRowsSet(rest);
   renderProductList();
   if (firstNew >= 0) switchProduct(firstNew);
   // 작업 파일 자동 저장 (구글 드라이브 폴더)
@@ -6768,6 +6875,7 @@ window.openCalcModal = () => {
   $("#calcmodal").classList.add("open");
   optNoteShow();
   caState.packPopShown = false;
+  if (wantApply()) return;   // 12-10: 적어 둔 「원하는 옵션」 을 체크해 두고 안내 — 입수 확인은 그 안내를 닫은 뒤에
   setTimeout(() => packPopCheck(null), 150);   // 수량 단위가 있는 옵션이면 입수 확인 팝업
 };
 /* 12-01: 묶은 옵션의 이름을 고치면 개수는 같은 자리의 이름이 물려받는다 (이름 수가 같을 때 · 아니면 남은 이름은 그대로, 새 이름은 1개).
@@ -6944,6 +7052,91 @@ function calcNext() {
   if (i !== curIdx) switchProduct(i);
   setTimeout(() => openCalcModal(), 260);   // 상품이 다 바뀐 뒤에 열기
 }
+/* ---------- 12-10: 1688 가져오기에서 주소 옆에 적어 둔 「원하는 옵션」 ----------
+   적은 글을 / 로 나누고(두 단계는 粉色>大号 처럼 >), 수집한 1688 옵션표(sku1688)에서 찾는다.
+   · 1688 에 적힌 중국어와 똑같거나, 한국어 이름(AI 가 붙인 짝 · 사전)과 똑같으면 그 옵션
+   · 똑같은 것이 없으면 포함하는 것(핑크 ⊂ 연핑크) — 단, 후보가 한 가지일 때만. 여러 가지면 고르지 않는다(잘못 고르느니 비워 둔다)
+   · 품절 옵션은 고르지 않는다. 하나도 못 찾으면 아무 표시도 하지 않고 지금처럼 체크 없이 연다 */
+function wantTokens(text) { return String(text || "").split(/[\/／\n]/).map((v) => v.trim()).filter(Boolean); }
+function wantMatch(p) {
+  const text = (p && p.want && p.want.text) || "";
+  const out = { text: text, hits: [], miss: [], rows: [] };
+  const d = p && p.sku1688, toks = wantTokens(text);
+  if (!toks.length) return out;
+  if (!d || !Array.isArray(d.list) || !d.list.length) { out.miss = toks; return out; }
+  const map = optMapOf(p), all = skuSorted(d).filter((x) => x.stock);
+  const koOf = (cn) => {   // 그 중국어 값의 한국어 이름들 (AI 짝 · 사전)
+    const k = normOpt(cn), r = [];
+    map.forEach((m) => { if (m.ko && normOpt(m.cn) === k) r.push(normOpt(m.ko)); });
+    const dk = normOpt(optKo(cn));
+    if (dk && dk !== k) r.push(dk);
+    return r;
+  };
+  const vals = [];   // 단계별 값 — { j, v }
+  all.forEach((x) => (x.attrs || []).forEach((v, j) => { if (!vals.some((o) => o.j === j && o.v === v)) vals.push({ j, v }); }));
+  const valOf = (q) => {   // 글 한 조각 → 단계 값 하나 (못 정하면 null)
+    const k = normOpt(q);
+    if (!k) return null;
+    let c = vals.filter((o) => normOpt(o.v) === k);
+    if (!c.length) c = vals.filter((o) => koOf(o.v).indexOf(k) >= 0);
+    if (!c.length) c = vals.filter((o) => normOpt(o.v).indexOf(k) >= 0 || koOf(o.v).some((n) => n.indexOf(k) >= 0 || k.indexOf(n) >= 0));
+    return c.length === 1 ? c[0] : null;
+  };
+  toks.forEach((w) => {
+    const parts = w.split(/[>＞]/).map((v) => v.trim()).filter(Boolean);
+    let rows = [];
+    if (parts.length === 1) {   // 줄 전체 이름과 똑같으면 그 줄 (粉色大号 · AI 가 줄 전체에 붙인 이름)
+      const k = normOpt(parts[0]);
+      rows = all.filter((x) => normOpt((x.attrs || []).join("")) === k || map.some((m) => m.ko && normOpt(m.ko) === k && normOpt(m.cn) === normOpt(skuKey(x))));
+    }
+    if (!rows.length) {
+      const picks = parts.map(valOf);
+      if (parts.length && picks.every(Boolean)) rows = all.filter((x) => picks.every((o) => (x.attrs || [])[o.j] === o.v));
+    }
+    if (rows.length) out.hits.push({ w: w, rows: rows }); else out.miss.push(w);
+  });
+  out.rows = all.filter((x) => out.hits.some((h) => h.rows.indexOf(x) >= 0));
+  return out;
+}
+/* 판매가 계산 창을 열 때 — 적어 둔 옵션을 찾았으면 파란 목록에 체크해 두고 안내한다 ([적용] 하기 전까지는 열 때마다) */
+function wantApply() {
+  const p = current;
+  if (!p || !p.want || !p.want.text || p.want.done || !skuData()) return false;
+  const m = wantMatch(p), sk = skuState();
+  if (!m.rows.length || !sk) return false;
+  m.rows.forEach((x) => { sk.on[skuKey(x)] = true; });
+  sk.lastApplied = cnHost().opt;   // AI 가 적어 둔 옵션 이름을 '직접 쓴 이름'으로 보지 않게 — 고른 옵션의 이름으로 새로 적는다
+  skuApply();
+  wantPopup(p, m);
+  return true;
+}
+function wantPopup(p, m) {
+  const old = $("#wantpop");
+  if (old) old.remove();
+  const map = optMapOf(p), fb = p.priceYuan || 0, same = (a, b) => normOpt(a) === normOpt(b);
+  const seen = [], trs = [];
+  m.hits.forEach((h) => h.rows.forEach((x) => {
+    if (seen.indexOf(x) >= 0) return;
+    seen.push(x);
+    const cn = (x.attrs || []).join(" > "), ko = skuKo(x, map), pr = skuPrice(x, fb);
+    trs.push(`<tr><td class="w">${escH(h.w)}</td><td class="ar">→</td><td class="cn">${escH(cn)}${ko && !same(ko, cn) && !same(ko, h.w) ? `<span>${escH(ko)}</span>` : ""}</td>`
+      + `<td class="pr">${pr.v ? "¥" + pr.v : ""}</td><td class="st">재고 ${(+x.stock || 0).toLocaleString()}</td><td class="ok">✔ 선정</td></tr>`);
+  }));
+  const el = document.createElement("div");
+  el.id = "wantpop";
+  el.innerHTML = `<div class="wb"><div class="wt">이 옵션으로 선정했습니다</div>`
+    + `<div class="ws">가져올 때 이 상품에 적은 옵션 — <span class="tag">${escH(m.text)}</span></div>`
+    + `<div class="wl"><table>${trs.join("")}</table></div>`
+    + (m.miss.length ? `<div class="wmiss">「${m.miss.map(escH).join("」 「")}」 은(는) 1688 옵션에서 찾지 못해 넣지 않았습니다 — 필요하면 파란 목록에서 직접 체크해 주세요.</div>` : "")
+    + `<div class="wmsg">이 옵션으로 선정 후, 수량 및 판매가를 선택해 주세요.</div>`
+    + `<div class="wn">옵션은 다시 고르지 않아도 됩니다 — 아래 <b>파란 목록</b>에 체크되어 있습니다. 바꾸려면 체크만 바꾸면 됩니다.</div>`
+    + `<button type="button" class="wok">확인</button></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); packPopCheck(null); };   // 닫은 뒤에 입수 확인(수량 단위가 있는 옵션)을 묻는다
+  el.querySelector(".wok").addEventListener("click", close);
+  el.addEventListener("click", (e) => { if (e.target === el) close(); });
+  el.querySelector(".wok").focus();
+}
 function donePopup(idxs) {
   const list = (idxs || []).filter((i) => products[i]);
   if (!list.length) return;
@@ -6951,14 +7144,20 @@ function donePopup(idxs) {
   if (old) old.remove();
   const p = document.createElement("div");
   p.id = "donepop";
+  let nw = 0;   // 적어 둔 옵션으로 선정한 상품 수
   const rows = list.map((i, n) => {
     const pr = products[i];
     const cnt = pr.sku1688 && Array.isArray(pr.sku1688.list) ? pr.sku1688.list.length : 0;
-    return `${n + 1}. ${escH((pr.name || "상품").slice(0, 28))} — `
-      + (cnt ? `<b>1688 옵션 ${cnt}개</b>` : `<span class="no">1688 옵션 못 읽음</span>`);
-  }).join("<br>");
-  p.innerHTML = `<div class="pbox"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
+    const m = wantMatch(pr), map = optMapOf(pr);
+    if (m.rows.length) nw++;
+    const nm = m.rows.slice(0, 4).map((x) => { const cn = (x.attrs || []).join(">"), ko = skuKo(x, map); return ko && normOpt(ko) !== normOpt(cn) ? `${ko}(${cn})` : cn; });
+    return `<div>${n + 1}. ${escH((pr.name || "상품").slice(0, 28))} — `
+      + (cnt ? `<b>1688 옵션 ${cnt}개</b>` : `<span class="no">1688 옵션 못 읽음</span>`) + `</div>`
+      + (m.rows.length ? `<div class="want">✔ 적어 둔 옵션 「${escH(m.text)}」 → ${escH(nm.join(" · "))}${m.rows.length > 4 ? ` 외 ${m.rows.length - 4}개` : ""} · ${m.rows.length}개로 선정</div>` : "");
+  }).join("");
+  p.innerHTML = `<div class="pbox${nw ? " wide" : ""}"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
     + `<div class="ps">이어서 <b>옵션과 판매가</b>를 정하시겠어요?<br>첫 상품부터 [판매가 계산]이 열립니다. 적용하면 다음 상품으로 넘어갑니다.</div>`
+    + (nw ? `<div class="pwant"><b>적어 둔 옵션으로 선정한 상품 ${nw}개</b> — 이 상품은 <b>수량과 판매가만</b> 선택하면 됩니다</div>` : "")
     + `<div class="plist">${rows}</div>`
     + `<div class="pbtns"><button type="button" class="pb go">판매가 계산 열기 (1/${list.length})</button>`
     + `<button type="button" class="pb later">나중에</button></div></div>`;
@@ -7032,8 +7231,7 @@ function skuNoneRender(show) {
     $$(".modal.open").forEach((m) => m.classList.remove("open"));   // 계산 창(또는 개별 가져오기 창)을 닫고
     $("#bimodal").classList.add("open");
     biTabSet("url");
-    $("#bi-urls").value = url;
-    biCountRefresh();
+    biRowsSet([{ url: url, opt: "" }]);
     $("#bi-start").textContent = "가져오기 시작";
     biOverSync();
     const ov = $("#bi-over");
@@ -7895,7 +8093,7 @@ $("#cn-paste-go").addEventListener("click", () => {
   if (lines.length < keys.length) toast(`${keys.length}줄 중 ${lines.length}줄만 채웠습니다 — 빈 줄은 (?)`);
 });
 $("#btn-calc").addEventListener("click", () => openCalcModal());
-$("#ca-close").addEventListener("click", () => { $("#calcmodal").classList.remove("open"); caState = null; calcQueue = []; });
+$("#ca-close").addEventListener("click", () => { $("#calcmodal").classList.remove("open"); caState = null; calcQueue = []; const w = $("#wantpop"); if (w) w.remove(); });
 $("#ca-apply2").addEventListener("click", () => $("#ca-apply").click());   // 오른쪽 위 버튼 = 맨 아래 버튼과 같은 동작
 $("#ca-close2").addEventListener("click", () => $("#ca-close").click());
 $("#ca-apply").addEventListener("click", () => {
@@ -7950,6 +8148,7 @@ $("#ca-apply").addEventListener("click", () => {
   renderProductList();
   updateHeight();
   Object.assign(current, cnCollect(current.optCnManual));   // 예전 옵션 이름 값도 남겨 둔다 (이름을 되돌리면 복구)
+  if (current.want) current.want.done = true;   // 적어 둔 옵션은 한 번 적용하면 끝 (다음부터는 저장된 옵션 그대로 연다)
   $("#calcmodal").classList.remove("open");
   caState = null;
   toast(per ? "적용했습니다 — " + per.map((p) => `${p.name} ${p.n}개 ${p.tier.toLocaleString()}원`).join(" / ")
@@ -8499,7 +8698,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.66", APP_BUILD = "202612101039";
+const APP_VER = "V1.66", APP_BUILD = "202612101728";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
