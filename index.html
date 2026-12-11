@@ -345,8 +345,9 @@
   #calcmodal .mtitle .ca-top .btn { margin:0; font-size:13px; padding:7px 14px; }
   /* 12-10: 주소칸 — 한 줄마다 [번호][1688 주소][원하는 옵션] · 5줄마다 띠·구분선 · 10줄 보이고 스크롤 */
   #bi-head { display:flex; align-items:flex-end; font-size:12px; font-weight:800; color:#333; margin-top:4px; text-align:left; }
-  #bi-head .h1 { flex:1; padding:5px 0 3px 46px; }
-  #bi-head .h2 { width:268px; padding:5px 0 3px 0; color:#c25e00; flex:none; }
+  /* 12-11: 주소 칸과 옵션 칸을 같은 폭으로 — 제목(.h1 폭)은 biHeadAlign() 이 옵션 칸 왼쪽 끝에 맞춘다 (아래 calc 는 그 전의 어림값) */
+  #bi-head .h1 { flex:none; width:calc(50% + 15px); box-sizing:border-box; padding:5px 0 3px 46px; }
+  #bi-head .h2 { flex:1; padding:5px 0 3px 0; color:#c25e00; }
   #bi-head .h2 i { font-style:normal; font-weight:400; color:#888; }
   #bi-clear { border:none; background:none; color:#8a94a0; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; padding:0 2px 3px; text-decoration:underline; }
   #bi-wrap { border:1.5px solid #cfd6de; border-radius:8px; overflow:hidden; background:#fff; }
@@ -361,13 +362,18 @@
   #bi-rows .r.end .n { color:#1b5fae; }
   #bi-rows input { height:26px; border:1.5px solid #e6e9ee; border-radius:6px; padding:0 9px; font-size:13px; font-family:inherit; box-sizing:border-box; background:#fff; color:#222; margin:0; min-width:0; text-align:left; }
   #bi-rows input:focus { outline:none; border-color:#0a7cff; }
-  #bi-rows .bu { flex:1; margin:0 8px; }
-  #bi-rows .bo { width:260px; margin-right:8px; flex:none; font-family:'Malgun Gothic','Microsoft YaHei',sans-serif; }
+  #bi-rows .bu { flex:1 1 0; margin:0 8px; }
+  #bi-rows .bo { flex:1 1 0; margin-right:8px; font-family:'Malgun Gothic','Microsoft YaHei',sans-serif; }
   #bi-rows .r.has .bu { border-color:#cfd6de; }
   #bi-rows .r.has .bo { border-color:#e7c9a2; }
   #bi-rows .r .bo.on { border-color:#f08c1e; background:#fff7ec; color:#b45309; font-weight:800; }
   #bi-rows input::placeholder { color:#b9b2a6; font-weight:400; font-size:12px; }
   #bi-groups b.o { color:#c25e00; }
+  /* 12-11: 버튼 줄 — 저장 폴더를 [저장 폴더 변경] 버튼 바로 아래(버튼 왼쪽 끝에 맞춰)에 */
+  #bi-btnrow { margin-top:8px; text-align:left; display:grid; grid-template-columns:auto auto auto 1fr; column-gap:4px; align-items:center; justify-items:start; }
+  #bi-fline { grid-column:2 / -1; font-size:12px; line-height:1.5; color:#555; margin:2px 0 1px; word-break:break-all; }
+  #bi-fline b { color:#111; }
+  #bi-fline b.no { color:#e14b4a; }
   /* 적어 둔 옵션으로 선정했을 때 — 수집 완료 창의 주황 상자·초록 줄, 판매가 계산 창 위 안내 */
   #donepop .pbox.wide { width:560px; }
   #donepop .pwant { margin-top:10px; background:#fff7ec; border:1.5px solid #f08c1e; border-radius:9px; padding:8px 11px; font-size:12.5px; line-height:1.75; color:#333; }
@@ -900,7 +906,7 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>이미지 생성기 (<span id="ver-now">V1.66</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
+    <h1>이미지 생성기 (<span id="ver-now">V1.67</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
     <p class="desc">엑셀 상품정보 업로드 → 문구 → 이미지 → 저장.<br>상세 780px · 대표 1000×1000 · 모든 문구는 미리보기에서 클릭해 바로 수정할 수 있습니다.</p>
 
     <div class="step first">
@@ -1565,10 +1571,11 @@
     <div id="bi-groups">주소 한 줄마다 <b class="o">옵션 칸이 하나씩</b> 붙어 있습니다 · 여러 개는 <b class="o">/</b> 로 (핑크/블루) · 한국어나 1688 에 적힌 중국어(粉色) 모두 됨 · 색상과 크기처럼 두 단계면 <b class="o">&gt;</b> 로 (粉色&gt;大号) · <b class="o">비워 둔 칸은 지금처럼</b> 가져옵니다<br>주소를 여러 줄 붙여넣으면 줄마다 한 칸씩 채워지고, 작업 문서에서 주소 칸과 옵션 칸을 <b class="o">같이 복사해 붙여넣으면</b> 두 칸에 나뉘어 들어갑니다 · 5개마다 한 묶음(파란 줄) — <b>① 1~5</b> · <b>② 6~10</b> · <b>③ 11~15</b> · <b>④ 16~20</b></div>
     <textarea id="bi-text" rows="6" style="width:100%; display:none;" placeholder="1688 상품 페이지에서 Ctrl+A(전체 선택) → Ctrl+C 복사한 내용을 여기에 붙여넣기 (Ctrl+V)"></textarea>
     <label id="bi-over-row"><input type="checkbox" id="bi-over"> 지금 보고 있는 상품에 덮어쓰기 <span>(새로 추가하지 않음 · 상품번호와 골라 둔 사진·문구는 그대로)</span></label>
-    <div style="margin-top:8px; text-align:left;">
+    <div id="bi-btnrow">
       <button class="btn blue" id="bi-start">가져오기 시작</button>
       <button class="btn" id="bi-folder">저장 폴더 변경</button>
       <a class="btn dl" href="1688collector.zip" download="1688수집기.zip" style="text-decoration:none;">수집기 다운로드</a>
+      <div id="bi-fline" hidden></div>
     </div>
     <p class="hint" style="text-align:left; margin-top:4px">수집기가 없는 PC는 [수집기 다운로드]로 받아 압축을 풀고(구글 드라이브가 아닌 PC 로컬 폴더에) 1688수집기.exe를 한 번 실행 (설치 불필요) → 첫 실행 때 저장 폴더 지정. <b>그 다음부터는 이 창을 열면 수집기가 자동으로 켜지고, 새 버전이 나오면 스스로 바뀝니다</b> (브라우저가 "열까요?" 하고 물으면 [열기] + 항상 허용)<br>
       수집기가 Edge 창을 하나 띄워 1688 페이지를 읽습니다 — <b>슬라이더(안전 확인)가 뜨면 그 창에서 한 번 밀어 주세요</b> (슬랙으로도 알림). 차단되면 즉시 멈추고 남은 주소는 입력칸에 되돌려 둡니다.</p>
@@ -6475,19 +6482,28 @@ async function helperEnsureImpl(onMsg, opts) {
     const q = await helperUpdate(p, onMsg);
     if (q) p = q;
     else {
-      onMsg(`✅ 수집기 연결됨 (v${escH(p.ver)}) · 저장 폴더: <b>${escH(p.folder || "미지정")}</b><br><b style="color:#e14b4a">수집기가 v${escH(p.ver)}이라 스스로 새 버전으로 바뀌지 못합니다 — 이번 한 번만 아래 [수집기 다운로드]로 v${HELPER_VER}을 받아 압축을 풀고, 기존 수집기 창을 닫은 뒤 1688수집기.exe를 실행해 주세요 (수집기 폴더는 구글 드라이브가 아닌 PC 로컬에). 그 다음부터는 자동으로 켜지고 자동으로 업데이트됩니다.</b>`);
+      onMsg(`✅ 수집기 연결됨 (v${escH(p.ver)})<br><b style="color:#e14b4a">수집기가 v${escH(p.ver)}이라 스스로 새 버전으로 바뀌지 못합니다 — 이번 한 번만 아래 [수집기 다운로드]로 v${HELPER_VER}을 받아 압축을 풀고, 기존 수집기 창을 닫은 뒤 1688수집기.exe를 실행해 주세요 (수집기 폴더는 구글 드라이브가 아닌 PC 로컬에). 그 다음부터는 자동으로 켜지고 자동으로 업데이트됩니다.</b>`);
       return p;
     }
   }
   const cool = p.cooldown_until && p.cooldown_until > Date.now();
-  onMsg(`✅ 수집기 연결됨 (v${escH(p.ver)}${p.browser ? " · Edge 창 수집" : " · 브라우저 없음 — 기본 수집"}) · 저장 폴더: <b>${escH(p.folder || "미지정 — [저장 폴더 변경]으로 지정")}</b>`
+  onMsg(`✅ 수집기 연결됨 (v${escH(p.ver)}${p.browser ? " · Edge 창 수집" : " · 브라우저 없음 — 기본 수집"})`
     + (cool ? `<br><b style="color:#e14b4a">1688 차단 냉각 중 — ${hm(p.cooldown_until)} 이후 다시 시도할 수 있습니다</b>` : ""));
   return p;
 }
 let biRunning = false, biChecking = false;
+/* 12-11: 저장 폴더 — [저장 폴더 변경] 버튼 아래 줄. 수집기가 연결됐을 때만 보인다 (맨 위 줄에는 연결 상태만) */
+function biFolderShow(p) {
+  const el = $("#bi-fline");
+  if (!el) return;
+  if (!p) { el.hidden = true; el.innerHTML = ""; return; }
+  el.hidden = false;
+  el.innerHTML = p.folder ? `📁 저장 폴더: <b>${escH(p.folder)}</b>` : `📁 저장 폴더: <b class="no">미지정 — 위 [저장 폴더 변경]으로 지정해 주세요</b>`;
+}
 async function biStatus() {
   const el = $("#bi-status");
   const p = await helperEnsure((h) => { el.innerHTML = h; });
+  biFolderShow(p);
   const rb = $("#bi-relaunch");
   if (rb) rb.addEventListener("click", () => biStatus());
   return p;
@@ -6541,7 +6557,15 @@ function biRowsSet(list) {
 }
 function biUrlLines() { return biRowsGet().map((x) => x.url); }
 /* 지금 넣은 주소 개수 — 1688 주소가 든 줄만 센다 · 옵션을 적은 칸은 주황으로 */
+function biHeadAlign() {   // 12-11: 제목 「원하는 옵션」 을 옵션 칸 왼쪽 끝에 (목록 스크롤바 폭만큼 칸이 밀리므로 화면에서 재서 맞춘다)
+  const h = $("#bi-head"), h1 = $("#bi-head .h1"), bo = $("#bi-rows .bo");
+  if (!h || !h1 || !bo) return;
+  const a = h.getBoundingClientRect(), b = bo.getBoundingClientRect();
+  if (b.width > 0 && b.left > a.left) h1.style.width = Math.round(b.left - a.left) + "px";
+}
+window.addEventListener("resize", biHeadAlign);
 function biCountRefresh() {
+  biHeadAlign();
   biRowEls().forEach((r) => {
     const has = /1688\.com/.test(r.querySelector(".bu").value), o = r.querySelector(".bo");
     r.classList.toggle("has", has);
@@ -8700,7 +8724,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.66", APP_BUILD = "202612101951";
+const APP_VER = "V1.67", APP_BUILD = "202612111222";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
