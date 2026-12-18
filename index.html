@@ -362,6 +362,49 @@
   #donepop .plist .wq span { font-weight:400; color:#8a6d3b; }
   #donepop .plist .wqno { margin:0 0 4px 14px; color:#c0392b; line-height:1.6; }
   #donepop .pwant + .pwant { margin-top:6px; }
+  /* 12-18(2): 「수집 완료」 창에서 바로 수량 · 판매가 */
+  #donepop .pbox.wide.dq { width:900px; max-width:94vw; }
+  #donepop .dq .ps b { color:#12539e; }
+  #donepop .pbox.wide.dq .plist { padding:0; background:none; border:1px solid #dfe5ee; border-radius:10px; max-height:56vh; line-height:1.5; font-size:13px; margin-top:12px; }
+  #donepop table.dqt { width:100%; border-collapse:separate; border-spacing:0; }
+  #donepop .dqt th { position:sticky; top:0; z-index:1; background:#eef2f7; color:#445; font-weight:800; font-size:12px; padding:7px 8px; text-align:left; border-bottom:1px solid #dfe5ee; white-space:nowrap; }
+  #donepop .dqt th.c, #donepop .dqt td.c { text-align:center; }
+  #donepop .dqt th.q { color:#12539e; }
+  #donepop .dqt th.r { text-align:right; }
+  #donepop .dqt td { padding:8px 8px; border-bottom:1px solid #edf0f5; vertical-align:middle; background:#fff; }
+  #donepop .dqt tr:last-child td { border-bottom:none; }
+  #donepop .dqt td.no { width:26px; color:#8a94a0; font-weight:800; text-align:center; }
+  #donepop .dqt .nm { font-weight:800; color:#111; }
+  #donepop .dqt .sub { font-size:11.5px; color:#8a94a0; margin-top:2px; }
+  #donepop .dqt .want, #donepop .dqt .wq, #donepop .dqt .wqno { margin:2px 0 0; font-size:11.5px; }
+  #donepop .dqt td.cost { white-space:nowrap; color:#555; font-size:12px; }
+  #donepop .dqt td.na { color:#555; font-size:12.5px; }
+  #donepop .dqt td.na small { display:block; font-size:11.5px; color:#8a94a0; margin-top:2px; }
+  #donepop .dqt input { width:62px; box-sizing:border-box; border:1.5px solid #c9d3e0; border-radius:7px; padding:6px 8px; font-size:14px; font-weight:800; font-family:inherit; text-align:right; color:#111; background:#fff; outline:none; }
+  #donepop .dqt input.dqp { width:92px; }
+  #donepop .dqt input:focus { box-shadow:0 0 0 3px rgba(27,111,208,.2); border-color:#1b6fd0; }
+  #donepop .dqt input.mine { border-color:#1b6fd0; background:#eef5ff; color:#12539e; }
+  #donepop .dqt input.ed { border-color:#f08c1e; background:#fff7ec; color:#c25e00; }
+  #donepop .dqt input.ed:focus { box-shadow:0 0 0 3px rgba(240,140,30,.28); border-color:#f08c1e; }
+  #donepop .dqt input.bad { border-color:#e14b4a; background:#fff4f2; color:#c0392b; }
+  #donepop .dqt input.bad:focus { box-shadow:0 0 0 3px rgba(225,75,74,.22); border-color:#e14b4a; }
+  #donepop .dqt td.mg { font-weight:800; font-size:14.5px; color:#1b7a2f; white-space:nowrap; text-align:right; }
+  #donepop .dqt td.mg small { display:block; font-weight:400; font-size:11px; color:#8a94a0; }
+  #donepop .dqt td.mg.bad { color:#c0392b; font-size:12px; white-space:normal; text-align:left; line-height:1.5; }
+  #donepop .dqt .tg { display:inline-block; font-size:11px; font-weight:800; border-radius:10px; padding:2px 9px; white-space:nowrap; border:1px solid transparent; }
+  #donepop .dqt .tg.auto { background:#eef0f3; color:#667; }
+  #donepop .dqt .tg.mine { background:#eef5ff; color:#12539e; border-color:#a9c6ec; }
+  #donepop .dqt .tg.ed, #donepop .dqt .tg.sync { background:#fff7ec; color:#c25e00; border-color:#f0b56e; }
+  #donepop .dqt .tg.bad { background:#fff4f2; color:#c0392b; border-color:#f0a8a4; }
+  #donepop .dqt .rs { display:block; margin:3px auto 0; padding:0; border:none; background:none; font-family:inherit; font-size:11px; color:#8a94a0; text-decoration:underline; cursor:pointer; }
+  #donepop .dq .sv { margin-top:10px; font-size:12.5px; line-height:1.7; border-radius:9px; padding:8px 11px; word-break:break-all; }
+  #donepop .dq .sv.none { display:none; }
+  #donepop .dq .sv.ok { background:#f3faf5; border:1px solid #bfe3c8; color:#1b7a2f; }
+  #donepop .dq .sv.ch { background:#fff7ec; border:1.5px solid #f08c1e; color:#333; word-break:keep-all; }
+  #donepop .dq .sv.ch b { color:#c25e00; }
+  #donepop .dq .sv.no { background:#fff4f2; border:1.5px solid #e14b4a; color:#c0392b; word-break:keep-all; }
+  #donepop .pb.go.save { background:#1b6fd0; }
+  #donepop .pb.off, #donepop .pb.go.off { background:#d5dae1; color:#fff; cursor:default; }
   #wantpop .tag.q { color:#12539e; background:#eef5ff; border-color:#1b6fd0; }
   #wantpop .wplan { margin-top:10px; background:#eef5ff; border:1.5px solid #1b6fd0; border-radius:9px; padding:10px 13px; font-size:14px; line-height:1.7; color:#222; }
   #wantpop .wplan b { color:#12539e; }
@@ -6738,6 +6781,7 @@ async function biAutoSave(n) {
       const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(blob); });
       r = await helperCall("/savefile", { name, data_b64: b64 });
     }
+    biSave = r && r.ok ? { ok: true, name, path: r.path || name } : { ok: false, name: "", path: "" };   // 12-18(2): 다시 저장할 때 같은 파일로
     if (r && r.ok) html = `💾 <b class="ok">작업 파일 자동 저장 완료</b> → ${escH(r.path)}`;
     else logError("저장 실패", `1688 자동저장 · 상품 ${n}개 · ${(r && (r.error + " " + (r.detail || ""))) || ""}`);
   } catch (e) {
@@ -7411,9 +7455,46 @@ $("#ca-plans").addEventListener("click", (e) => {
 
 /* ---------- 수집이 끝나면: 판매가 계산으로 이동 ---------- */
 let calcQueue = [];   // 차례로 계산 창을 열 상품 번호
+let calcRun = null;   // 12-18(2): 「수집 완료」 창에서 차례로 여는 판매가 계산 — { applied } (끝나면 작업 파일을 다시 저장)
+let biSave = { ok: false, name: "", path: "" };   // 이번 가져오기에서 자동 저장한 작업 파일 (다시 저장할 때 같은 이름으로 덮어쓴다)
+/* 작업 파일(.ktw)을 처음 자동 저장한 파일과 같은 이름으로 다시 저장 — 수집기는 같은 이름이면 덮어쓴다 */
+async function ktwResave() {
+  let ok = false, name = biSave.name;
+  toast("작업 파일 다시 저장 중…");
+  try {
+    const { blob } = await buildKtwBlob();
+    if (!name) { const dt = new Date(), pad2 = (x) => String(x).padStart(2, "0"); name = `작업저장_${pad2(dt.getMonth() + 1)}${pad2(dt.getDate())}_${pad2(dt.getHours())}${pad2(dt.getMinutes())}.ktw`; }
+    let r = { ok: false, error: "TOO_LARGE" };
+    if (blob.size <= 150 * 1048576) {
+      const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = rej; fr.readAsDataURL(blob); });
+      r = await helperCall("/savefile", { name, data_b64: b64 });
+    }
+    ok = !!(r && r.ok);
+    if (ok) biSave = { ok: true, name, path: r.path || name };
+    else logError("저장 실패", `1688 다시 저장 · ${(r && (r.error + " " + (r.detail || ""))) || ""}`);
+  } catch (e) {
+    logError("저장 실패", `1688 다시 저장 · ${e && e.message}`);
+  }
+  toast(ok ? `💾 작업 파일 다시 저장 완료 — ${name}` : "작업 파일 다시 저장 실패 — STEP 5의 [작업물 저장]으로 직접 저장해 주세요");
+  return ok;
+}
+/* 「수집 완료」 창에서 쓰는 원가 기준 — 판매가 계산 창과 같게: 고른(적어 둔) 옵션 중 개당 원가가 가장 비싼 것.
+   → { yuan, pack, ship } · 여기서 고칠 수 없는 상품은 { why } */
+function doneCost(p) {
+  if (!p) return { why: "상품 없음" };
+  if (Array.isArray(p.sellPrices) && p.sellPrices.length) return { why: "옵션마다 수량이 다른 상품" };
+  const ship = p.shipYuan || 0, w = p.want;
+  if (w && w.text && !w.done && wantMatch(p).rows.length) { const y = wantYuan(p); return y > 0 ? { yuan: y, pack: 1, ship } : { why: "원가 정보 없음" }; }
+  const tree = soldTree({ opt: p.opt, color: p.color, qty: p.qty, comp: p.comp }, p);
+  if (tree.perOpt) return { why: "옵션마다 수량이 다른 상품" };
+  if (tree.some((o) => o.set && o.parts.length > 1)) return { why: "구성품을 묶은 옵션" };
+  let hi = null;
+  tree.forEach((o) => o.parts.forEach((pt) => { if (!(pt.price > 0)) return; const u = pt.price / (pt.pack || 1); if (!hi || u > hi.u) hi = { u, price: pt.price, pack: pt.pack || 1 }; }));
+  return hi ? { yuan: hi.price, pack: hi.pack, ship } : { why: "원가 정보 없음" };
+}
 function calcNext() {
   const i = calcQueue.shift();
-  if (i == null || !products[i]) { calcQueue = []; return; }
+  if (i == null || !products[i]) { calcQueue = []; calcRun = null; return; }
   if (i !== curIdx) switchProduct(i);
   setTimeout(() => openCalcModal(), 260);   // 상품이 다 바뀐 뒤에 열기
 }
@@ -7492,7 +7573,7 @@ function wantPinApply(w) {
   if (r.fail) { st.pinFail = wantPinText(w); st.pin = null; st.pinN = 0; st.wantSel = 0; caCalc(); return r; }   // 수량은 가져올 때의 자동 제안 그대로
   const q = wantNum(w.qty), pr = wantNum(w.price), mg = wantNum(w.margin), d = wantDiffText(r.diff);
   st.pin = r.pin; st.pinN = r.plan.n; st.wantSel = r.plan.n; st.pinFail = "";
-  st.wantNote = `가져올 때 적어 둔 ${wantPinText(w)}입니다` + (d ? ` (${d})` : "")
+  st.wantNote = `${w.at === "done" ? "수집 완료 창에서 정한" : "가져올 때 적어 둔"} ${wantPinText(w)}입니다` + (d ? ` (${d})` : "")
     + (pr ? (q ? " — 순마진은 계산한 값" : " — 수량과 순마진은 계산한 값") : (mg ? (q ? " — 그 마진에 가장 가까운 판매가" : " — 그 마진에 가장 가까운 구성") : " — 판매가는 지금 규칙대로"));
   st.sel = { n: r.plan.n }; st.selBy = "user";
   caCalc();
@@ -7519,7 +7600,7 @@ function wantPopup(p, m, pin) {
   const qtags = ok ? wantPinText(w).split(" · ").map((t) => ` <span class="tag q">${escH(t)}</span>`).join("") : "";
   const d = ok ? wantDiffText(pin.diff) : "";
   el.innerHTML = `<div class="wb"><div class="wt">${ok ? `적어 둔 ${names.join("·")}${wantRo(last)} 정했습니다` : "이 옵션으로 선정했습니다"}</div>`
-    + `<div class="ws">가져올 때 이 상품에 적은 ${ok ? "값" : "옵션"} —${m ? ` <span class="tag">${escH(m.text)}</span>` : ""}${qtags}</div>`
+    + `<div class="ws">${ok && w.at === "done" ? "수집 완료 창에서 정한 값" : `가져올 때 이 상품에 적은 ${ok ? "값" : "옵션"}`} —${m ? ` <span class="tag">${escH(m.text)}</span>` : ""}${qtags}</div>`
     + (m ? `<div class="wl"><table>${trs.join("")}</table></div>` : "")
     + (m && m.miss.length ? `<div class="wmiss">「${m.miss.map(escH).join("」 「")}」 은(는) 1688 옵션에서 찾지 못해 넣지 않았습니다 — 필요하면 파란 목록에서 직접 체크해 주세요.</div>` : "")
     + (ok ? `<div class="wplan"><b>${pin.plan.n}개</b> 한 세트 · 판매가 <b>${(pin.plan.tier || 0).toLocaleString()}원</b> · 예상 순마진 <b>${(pin.plan.margin || 0).toLocaleString()}원</b>${d ? ` <span>(${d})</span>` : ""}</div>` : "")
@@ -7539,34 +7620,154 @@ function donePopup(idxs) {
   if (!list.length) return;
   const old = $("#donepop");
   if (old) old.remove();
-  const p = document.createElement("div");
-  p.id = "donepop";
-  let nw = 0, nq = 0;   // 적어 둔 옵션으로만 선정한 상품 수 · 적어 둔 값으로 수량·판매가까지 정해 둔 상품 수
-  const rows = list.map((i, n) => {
-    const pr = products[i];
+  const el = document.createElement("div");
+  el.id = "donepop";
+  const won = (v) => (v || 0).toLocaleString();
+  const same = (x, y) => JSON.stringify(x || null) === JSON.stringify(y || null);
+  /* 12-18(2): 상품마다 수량 · 판매가 칸 — n0·pin0 = 지금 상품에 들어 있는 값, n·pin = 이 창에서 고친 값 */
+  const R = list.map((pi) => {
+    const p = products[pi], c = doneCost(p), n0 = qtyNum(p.qty), w = p.want || {};
+    const pin0 = p.pricePin && (p.pricePin.price || p.pricePin.margin) ? Object.assign({}, p.pricePin) : null;
+    const r = { pi, p, c, n0, pin0, n: n0, pin: pin0, ok: !!(c.yuan > 0 && n0 > 0), mine: !w.done && wantHas(w) && !!w.pick };
+    r.calc = () => (r.n > 0 ? planPin(r.n, c.yuan, c.ship, c.pack, r.pin) : null);
+    r.cur = r.ok ? r.calc() : null;
+    return r;
+  });
+  const bad = (r) => !r.cur || r.cur.over || !(r.cur.margin > 0);
+  const edited = (r) => r.ok && (r.n !== r.n0 || !same(r.pin, r.pin0));
+  const sync = (r) => r.ok && !edited(r) && !bad(r) && r.cur.tier !== r.p.sellPrice;   // 판매가 계산 창 기준(가장 비싼 옵션 원가)으로 다시 계산하니 판매가가 달라진 상품
+  const toWrite = () => R.filter((r) => r.ok && !bad(r) && (edited(r) || sync(r)));
+  const blockN = () => R.filter((r) => edited(r) && bad(r)).length;
+  const rows = R.map((r, k) => {
+    const pr = r.p;
     const cnt = pr.sku1688 && Array.isArray(pr.sku1688.list) ? pr.sku1688.list.length : 0;
     const m = wantMatch(pr), map = optMapOf(pr);
     const w = pr.want || {}, pk = !w.done && wantHas(w) ? w.pick : null, dt = pk ? wantDiffText(pk.diff) : "";
-    if (pk) nq++; else if (m.rows.length) nw++;
     const nm = m.rows.slice(0, 4).map((x) => { const cn = (x.attrs || []).join(">"), ko = skuKo(x, map); return ko && normOpt(ko) !== normOpt(cn) ? `${ko}(${cn})` : cn; });
-    return `<div>${n + 1}. ${escH((pr.name || "상품").slice(0, 28))} — `
-      + (cnt ? `<b>1688 옵션 ${cnt}개</b>` : `<span class="no">1688 옵션 못 읽음</span>`) + `</div>`
+    const info = `<div class="nm">${escH((pr.name || "상품").slice(0, 34))}</div>`
+      + `<div class="sub">` + (cnt ? `<b>1688 옵션 ${cnt}개</b>` : `<span class="no">1688 옵션 못 읽음</span>`) + `</div>`
       + (m.rows.length ? `<div class="want">✔ 적어 둔 옵션 「${escH(m.text)}」 → ${escH(nm.join(" · "))}${m.rows.length > 4 ? ` 외 ${m.rows.length - 4}개` : ""} · ${m.rows.length}개로 선정</div>` : "")
-      + (pk ? `<div class="wq">✔ 적어 둔 ${escH(wantPinText(w))} → ${escH(planText({ n: pk.n, tier: pk.tier, margin: pk.margin }))}${dt ? ` <span>(${dt})</span>` : ""}</div>`
+      + (pk && wantNum(w.margin) ? `<div class="wq">✔ 적어 둔 ${escH(wantPinText(w))} → ${escH(planText({ n: pk.n, tier: pk.tier, margin: pk.margin }))}${dt ? ` <span>(${dt})</span>` : ""}</div>`
         : (!w.done && wantHas(w) && w.fail ? `<div class="wqno">적어 둔 ${escH(wantPinText(w))}${wantRo(wantPinText(w).replace(/[^가-힣]+$/, ""))}는 맞출 수 없어 자동 제안으로 두었습니다</div>` : ""));
+    return `<tr data-k="${k}"><td class="no">${k + 1}</td><td>${info}</td>`
+      + (r.ok ? `<td class="cost">¥${r.c.yuan} · 배송 ¥${r.c.ship}</td>`
+          + `<td class="c"><input class="dqq" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></td>`
+          + `<td class="c"><input class="dqp" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"></td>`
+          + `<td class="mg"></td><td class="c tgc"></td>`
+        : `<td class="cost">${r.c.yuan > 0 ? `¥${r.c.yuan} · 배송 ¥${r.c.ship}` : "—"}</td>`
+          + `<td class="na" colspan="3">${escH(pr.qty || "수량 없음")} · ${pr.sellPrice ? won(pr.sellPrice) + "원" : "판매가 없음"}<small>${escH(r.c.why || "수량 없음")} — 판매가 계산 창에서 정합니다</small></td>`
+          + `<td class="c"><span class="tg auto">판매가 계산에서</span></td>`)
+      + `</tr>`;
   }).join("");
-  p.innerHTML = `<div class="pbox${nw || nq ? " wide" : ""}"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
-    + `<div class="ps">이어서 <b>옵션과 판매가</b>를 정하시겠어요?<br>첫 상품부터 [판매가 계산]이 열립니다. 적용하면 다음 상품으로 넘어갑니다.</div>`
-    + (nq ? `<div class="pwant"><b>적어 둔 값으로 수량·판매가를 정해 둔 상품 ${nq}개</b> — 이 상품은 열어서 확인하고 <b>[적용]만</b> 누르면 됩니다</div>` : "")
-    + (nw ? `<div class="pwant"><b>적어 둔 옵션으로 선정한 상품 ${nw}개</b> — 이 상품은 <b>수량과 판매가만</b> 선택하면 됩니다</div>` : "")
-    + `<div class="plist">${rows}</div>`
-    + `<div class="pbtns"><button type="button" class="pb go">판매가 계산 열기 (1/${list.length})</button>`
-    + `<button type="button" class="pb later">나중에</button></div></div>`;
-  document.body.appendChild(p);
-  const close = () => { p.remove(); };
-  p.querySelector(".later").addEventListener("click", () => { calcQueue = []; close(); });
-  p.querySelector(".go").addEventListener("click", () => { calcQueue = list.slice(); close(); calcNext(); });
-  p.addEventListener("click", (e) => { if (e.target === p) { calcQueue = []; close(); } });
+  el.innerHTML = `<div class="pbox wide dq"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
+    + `<div class="ps"><b>수량</b>을 적으면 <b>판매가와 순마진이 바로</b> 계산됩니다 · 판매가를 직접 고쳐도 됩니다 (순마진만 다시 계산)<br>옵션까지 고르려면 [판매가 계산]을 여세요 — 여기서 정한 수량·판매가가 골라져 있습니다. 적용하면 다음 상품으로 넘어갑니다.</div>`
+    + `<div class="plist"><table class="dqt"><tr><th></th><th>상품</th><th>1688 원가</th><th class="c q">수량</th><th class="c q">판매가</th><th class="r">순마진</th><th class="c">상태</th></tr>${rows}</table></div>`
+    + `<div class="sv none"></div>`
+    + `<div class="pbtns"><button type="button" class="pb go"></button>`
+    + `<button type="button" class="pb later"></button></div></div>`;
+  document.body.appendChild(el);
+  const sv = el.querySelector(".sv"), go = el.querySelector(".go"), later = el.querySelector(".later");
+  let busy = false;
+  const TAG = { bad: "맞출 수 없음", ed: "직접 고침", sync: "판매가 다시 계산", mine: "적어 둔 값", auto: "자동 제안" };
+  const paint = (k, keep) => {   // keep = 지금 글자를 적고 있는 칸(값을 덮어쓰지 않는다)
+    const r = R[k], tr = el.querySelector(`tr[data-k="${k}"]`);
+    if (!r.ok || !tr) return;
+    const q = tr.querySelector(".dqq"), pp = tr.querySelector(".dqp"), mg = tr.querySelector(".mg"), tg = tr.querySelector(".tgc");
+    const ed = edited(r), b = bad(r), edP = !same(r.pin, r.pin0);
+    q.className = "dqq" + (b && ed ? " bad" : (r.n !== r.n0 ? " ed" : (r.mine ? " mine" : "")));
+    pp.className = "dqp" + (b && ed ? " bad" : (edP ? " ed" : (r.mine ? " mine" : "")));
+    if (keep !== q) q.value = r.n || "";
+    if (keep !== pp) pp.value = r.cur && r.cur.tier ? won(r.cur.tier) : "";
+    mg.className = "mg" + (b ? " bad" : "");
+    mg.innerHTML = b ? (!r.n ? "수량을 적어 주세요" : (r.cur && !r.cur.over ? "이 판매가로는<br>남는 것이 없습니다" : "판매가 2만 원 미만으로는<br>남는 것이 없습니다"))
+      : `${won(r.cur.margin)}원<small>개당 ${won(Math.round(r.cur.tier / r.n))}원</small>`;
+    const kind = b ? "bad" : (ed ? "ed" : (sync(r) ? "sync" : (r.mine ? "mine" : "auto")));
+    tg.innerHTML = `<span class="tg ${kind}"${kind === "sync" ? ' title="옵션마다 원가가 달라, 가장 비싼 옵션 원가로 다시 계산한 판매가입니다 (판매가 계산 창과 같은 기준)"' : ""}>${TAG[kind]}</span>`
+      + (ed ? `<button type="button" class="rs">처음 값으로</button>` : "");
+  };
+  const foot = () => {
+    const ws = toWrite(), nEd = ws.filter(edited).length, nSy = ws.length - nEd, blk = blockN(), ch = ws.length > 0 || blk > 0;
+    sv.className = "sv " + (blk ? "no" : (ch ? "ch" : (biSave.ok ? "ok" : "none")));
+    sv.innerHTML = blk ? `<b>맞출 수 없는 값이 ${blk}줄 있습니다</b> — 값을 고치거나 [처음 값으로]를 눌러야 저장할 수 있습니다`
+      : ch ? [nEd ? `<b>고친 상품 ${nEd}개</b>` : "", nSy ? `<b>가장 비싼 옵션 원가로 판매가를 다시 계산한 상품 ${nSy}개</b>` : ""].filter(Boolean).join(" · ")
+          + ` — 아래 버튼을 누르면 상품에 넣고, 작업 파일${biSave.ok && biSave.name ? ` <b>${escH(biSave.name)}</b> 에` : "에"} <b>다시 저장</b>합니다` + (biSave.ok ? " (같은 파일에 덮어쓰기)" : "")
+      : (biSave.ok ? `💾 작업 파일 자동 저장 완료 → ${escH(biSave.path)}` : "");
+    go.textContent = busy ? "저장 중…" : `${ch ? "저장하고 " : ""}판매가 계산 열기 (1/${list.length})`;
+    later.textContent = ch ? "저장하고 닫기" : "나중에";
+    go.classList.toggle("save", ch && !blk && !busy);
+    go.classList.toggle("off", blk > 0 || busy);
+    later.classList.toggle("off", blk > 0 || busy);
+  };
+  R.forEach((r, k) => paint(k));
+  foot();
+  const rowOf = (t) => { const tr = t && t.closest ? t.closest("tr[data-k]") : null; return tr ? +tr.dataset.k : -1; };
+  el.addEventListener("input", (e) => {
+    const k = rowOf(e.target), r = R[k], t = e.target;
+    if (!r || !r.ok || busy) return;
+    if (t.classList.contains("dqq")) r.n = wantNum(t.value);
+    else if (t.classList.contains("dqp")) { const v = wantNum(t.value); r.pin = v ? { price: v } : null; }   // 판매가를 지우면 지금 규칙대로
+    else return;
+    r.cur = r.calc();
+    paint(k, t);
+    foot();
+  });
+  el.addEventListener("change", (e) => { const k = rowOf(e.target); if (k >= 0 && R[k].ok) paint(k); });   // 칸을 벗어나면 13900 → 13,900
+  el.addEventListener("keydown", (e) => {   // Enter = 같은 칸 아랫줄
+    if (e.key !== "Enter" || !e.target.classList || !(e.target.classList.contains("dqq") || e.target.classList.contains("dqp"))) return;
+    e.preventDefault();
+    const cls = e.target.classList.contains("dqq") ? ".dqq" : ".dqp", all = [...el.querySelectorAll(cls)], nx = all[all.indexOf(e.target) + 1];
+    if (nx) { nx.focus(); nx.select(); } else e.target.blur();
+  });
+  const close = () => { el.remove(); };
+  /* 고친 값을 상품에 넣는다 — 상품마다 화면(수량 · 구성 칸 · 대표 사진 배지)도 함께 바뀌어야 해서 그 상품으로 바꿔 가며 적는다 */
+  const write = (ws) => {
+    const back = curIdx;
+    ws.forEach((r) => {
+      if (r.pi !== curIdx) switchProduct(r.pi);
+      const p = current, pl = r.cur;
+      if (edited(r)) {
+        p.qty = r.n + "개"; setField("#f-qty", p.qty);
+        if (p.comp && p.comp !== "기재예정") { p.comp = syncCompCount(p.comp, r.n); setField("#f-comp", p.comp); }
+        if (r.pin) p.pricePin = Object.assign({}, r.pin); else delete p.pricePin;
+        const w = p.want || (p.want = { text: "" });   // 판매가 계산 창을 열면 이 값이 골라져 있게
+        w.qty = r.n;
+        ["price", "margin"].forEach((key) => { if (r.pin && r.pin[key]) w[key] = r.pin[key]; else delete w[key]; });
+        w.pick = { n: r.n, tier: pl.tier, margin: pl.margin, diff: 0 };
+        w.at = "done";
+        delete w.fail; delete w.done;
+      }
+      p.sellPrice = pl.tier;
+      delete p.sellPrices;
+      updateOptionSlots();
+      applyMainCaptions();
+      refreshQtyBadges();
+      updateHeight();
+    });
+    if (back !== curIdx && products[back]) switchProduct(back);
+    renderProductList();
+  };
+  const act = async (open) => {
+    if (busy || blockN()) return;
+    const ws = toWrite();
+    if (ws.length) {
+      busy = true; foot();
+      el.querySelectorAll("input, .rs").forEach((x) => { x.disabled = true; });
+      write(ws);
+      await ktwResave();
+    }
+    close();
+    if (open) { calcQueue = list.slice(); calcRun = { applied: 0 }; calcNext(); } else { calcQueue = []; calcRun = null; }
+  };
+  later.addEventListener("click", () => act(false));
+  go.addEventListener("click", () => act(true));
+  el.addEventListener("click", (e) => {
+    if (e.target === el) { if (!busy) { calcQueue = []; calcRun = null; close(); } return; }   // 바깥을 누르면 고친 값은 버린다
+    if (!e.target.classList || !e.target.classList.contains("rs") || busy) return;
+    const k = rowOf(e.target), r = R[k];
+    if (!r) return;
+    r.n = r.n0; r.pin = r.pin0; r.cur = r.calc();
+    paint(k); foot();
+  });
 }
 
 /* ---------- 수집기가 가져온 1688 옵션(SKU) 목록에서 고르기 ---------- */
@@ -8494,7 +8695,10 @@ $("#cn-paste-go").addEventListener("click", () => {
   if (lines.length < keys.length) toast(`${keys.length}줄 중 ${lines.length}줄만 채웠습니다 — 빈 줄은 (?)`);
 });
 $("#btn-calc").addEventListener("click", () => openCalcModal());
-$("#ca-close").addEventListener("click", () => { $("#calcmodal").classList.remove("open"); caState = null; calcQueue = []; const w = $("#wantpop"); if (w) w.remove(); });
+$("#ca-close").addEventListener("click", () => {
+  $("#calcmodal").classList.remove("open"); caState = null; calcQueue = []; const w = $("#wantpop"); if (w) w.remove();
+  if (calcRun) { const n = calcRun.applied; calcRun = null; if (n) ktwResave(); }   // 12-18(2): 중간에 닫아도 적용한 상품이 있으면 작업 파일에 남긴다
+});
 $("#ca-apply2").addEventListener("click", () => $("#ca-apply").click());   // 오른쪽 위 버튼 = 맨 아래 버튼과 같은 동작
 $("#ca-close2").addEventListener("click", () => $("#ca-close").click());
 $("#ca-apply").addEventListener("click", () => {
@@ -8557,6 +8761,10 @@ $("#ca-apply").addEventListener("click", () => {
   caState = null;
   toast(per ? "적용했습니다 — " + per.map((p) => `${p.name} ${p.n}개 ${p.tier.toLocaleString()}원`).join(" / ")
     : `적용했습니다 — ${total}개 구성 · 판매가 ${(current.sellPrice || 0).toLocaleString()}원`);
+  if (calcRun) {   // 12-18(2): 「수집 완료」 창에서 차례로 연 계산 — 마지막 상품까지 적용했으면 작업 파일을 한 번 다시 저장
+    calcRun.applied++;
+    if (!calcQueue.length) { calcRun = null; ktwResave(); }
+  }
   if (calcQueue.length) setTimeout(calcNext, 300);   // 수집 직후 차례로 열기
 });
 
@@ -9102,7 +9310,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.69", APP_BUILD = "202612180910";
+const APP_VER = "V1.69", APP_BUILD = "202612181006";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
