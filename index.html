@@ -346,8 +346,30 @@
   /* 12-10: 주소칸 — 한 줄마다 [번호][1688 주소][원하는 옵션] · 5줄마다 띠·구분선 · 10줄 보이고 스크롤 */
   #bi-head { display:flex; align-items:flex-end; font-size:12px; font-weight:800; color:#333; margin-top:4px; text-align:left; }
   /* 12-11: 주소 칸과 옵션 칸을 같은 폭으로 — 제목(.h1 폭)은 biHeadAlign() 이 옵션 칸 왼쪽 끝에 맞춘다 (아래 calc 는 그 전의 어림값) */
-  #bi-head .h1 { flex:none; width:calc(50% + 15px); box-sizing:border-box; padding:5px 0 3px 46px; }
-  #bi-head .h2 { flex:1; padding:5px 0 3px 0; color:#c25e00; }
+  #bi-head .h1 { flex:none; width:calc(50% - 107px); box-sizing:border-box; padding:5px 0 3px 46px; }
+  #bi-head .h2 { flex:none; width:calc(50% - 153px); box-sizing:border-box; display:flex; align-items:flex-end; padding:5px 10px 3px 0; color:#c25e00; }
+  #bi-head .h2 i { margin-left:4px; }
+  #bi-head .h2 #bi-clear { margin-left:auto; white-space:nowrap; padding:0; }
+  /* 12-18: 수량 · 판매가 · 마진 칸 (제목 폭은 biHeadAlign() 이 칸 왼쪽 끝에 맞춘다) */
+  #bi-head .hq, #bi-head .hp, #bi-head .hm { flex:none; padding:5px 0 3px; color:#12539e; }
+  #bi-head .hq { width:68px; } #bi-head .hp { width:94px; }
+  #bi-rows .bq, #bi-rows .bp, #bi-rows .bm { flex:none; margin-right:8px; text-align:right; }
+  #bi-rows .bq { width:60px; } #bi-rows .bp { width:86px; } #bi-rows .bm { width:80px; }
+  #bi-rows .r.has .bq, #bi-rows .r.has .bp, #bi-rows .r.has .bm { border-color:#a9c6ec; }
+  #bi-rows .bq.on, #bi-rows .bp.on, #bi-rows .bm.on { border-color:#1b6fd0; background:#eef5ff; color:#12539e; font-weight:800; }
+  #bi-groups b.q { color:#12539e; }
+  #donepop .plist .wq { margin:0 0 4px 14px; color:#12539e; font-weight:800; line-height:1.6; }
+  #donepop .plist .wq span { font-weight:400; color:#8a6d3b; }
+  #donepop .plist .wqno { margin:0 0 4px 14px; color:#c0392b; line-height:1.6; }
+  #donepop .pwant + .pwant { margin-top:6px; }
+  #wantpop .tag.q { color:#12539e; background:#eef5ff; border-color:#1b6fd0; }
+  #wantpop .wplan { margin-top:10px; background:#eef5ff; border:1.5px solid #1b6fd0; border-radius:9px; padding:10px 13px; font-size:14px; line-height:1.7; color:#222; }
+  #wantpop .wplan b { color:#12539e; }
+  #wantpop .wplan span { color:#8a6d3b; font-size:12.5px; }
+  #wantpop .wfail { margin-top:10px; font-size:12.5px; line-height:1.7; color:#c0392b; }
+  #ca-card .pinnote { font-size:12px; font-weight:700; color:#12539e; margin-top:3px; line-height:1.6; }
+  #ca-card .pinnote.no { color:#c0392b; }
+  #ca-plans td b.pinj { color:#12539e; }
   #bi-head .h2 i { font-style:normal; font-weight:400; color:#888; }
   #bi-clear { border:none; background:none; color:#8a94a0; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit; padding:0 2px 3px; text-decoration:underline; }
   #bi-wrap { border:1.5px solid #cfd6de; border-radius:8px; overflow:hidden; background:#fff; }
@@ -915,7 +937,7 @@
 <body>
 <div id="app">
   <aside id="sidebar">
-    <h1>이미지 생성기 (<span id="ver-now">V1.68</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
+    <h1>이미지 생성기 (<span id="ver-now">V1.69</span>) <a href="이미지_생성기_사용설명서.html" target="_blank" style="float:right; font-size:19px; font-weight:700; color:#0a7cff; text-decoration:none; margin-top:2px;">설명서</a><span id="ver-chip" class="verchip" hidden></span></h1>
     <p class="desc">엑셀 상품정보 업로드 → 문구 → 이미지 → 저장.<br>상세 780px · 대표 1000×1000 · 모든 문구는 미리보기에서 클릭해 바로 수정할 수 있습니다.</p>
 
     <div class="step first">
@@ -1565,7 +1587,7 @@
   </div>
 </div>
 <div id="bimodal" class="modal">
-  <div class="mbox" style="width:800px; max-width:94vw; max-height:92vh; overflow:auto; position:relative;">
+  <div class="mbox" style="width:1030px; max-width:94vw; max-height:92vh; overflow:auto; position:relative;">
     <button id="bi-close" title="닫기" style="position:absolute; top:10px; right:12px; border:none; background:#eef0f3; color:#333; width:32px; height:32px; border-radius:50%; font-size:16px; font-weight:800; cursor:pointer; font-family:inherit;">✕</button>
     <div class="mtitle" style="margin:0 40px 0 0;">1688 가져오기 (최대 20개)</div>
     <p class="msub" id="bi-status">수집기 연결 확인 중...</p>
@@ -1575,9 +1597,9 @@
       <span class="tabhint" id="bi-tabhint">수집기가 1688 페이지를 읽습니다 · 한 줄에 1개, 최대 20개</span>
       <span id="bi-count">0 / 20개</span>
     </div>
-    <div id="bi-head"><span class="h1">1688 주소</span><span class="h2">원하는 옵션 <i>· 안 적어도 됨</i></span><button type="button" id="bi-clear">모두 지우기</button></div>
+    <div id="bi-head"><span class="h1">1688 주소</span><span class="h2">원하는 옵션 <i>· 안 적어도 됨</i><button type="button" id="bi-clear">모두 지우기</button></span><span class="hq">수량</span><span class="hp">판매가</span><span class="hm">마진</span></div>
     <div id="bi-wrap"><div id="bi-rows"></div></div>
-    <div id="bi-groups">주소 한 줄마다 <b class="o">옵션 칸이 하나씩</b> 붙어 있습니다 · 여러 개는 <b class="o">/</b> 로 (핑크/블루) · 한국어나 1688 에 적힌 중국어(粉色) 모두 됨 · 색상과 크기처럼 두 단계면 <b class="o">&gt;</b> 로 (粉色&gt;大号) · <b class="o">비워 둔 칸은 지금처럼</b> 가져옵니다<br>주소를 여러 줄 붙여넣으면 줄마다 한 칸씩 채워지고, 작업 문서에서 주소 칸과 옵션 칸을 <b class="o">같이 복사해 붙여넣으면</b> 두 칸에 나뉘어 들어갑니다 · 5개마다 한 묶음(파란 줄) — <b>① 1~5</b> · <b>② 6~10</b> · <b>③ 11~15</b> · <b>④ 16~20</b></div>
+    <div id="bi-groups">주소 한 줄마다 <b class="o">옵션 칸이 하나씩</b> 붙어 있습니다 · 여러 개는 <b class="o">/</b> 로 (핑크/블루) · 한국어나 1688 에 적힌 중국어(粉色) 모두 됨 · 색상과 크기처럼 두 단계면 <b class="o">&gt;</b> 로 (粉色&gt;大号) · <b class="o">비워 둔 칸은 지금처럼</b> 가져옵니다<br><b class="q">수량</b> = 한 세트 개수 · <b class="q">판매가</b> = 쿠팡 판매가(원) · <b class="q">마진</b> = 한 세트 순마진(원) — <b class="q">아는 칸만</b> 적으면 나머지는 계산해서 채웁니다 · 모두 비우면 지금처럼 자동<br>주소를 여러 줄 붙여넣으면 줄마다 한 칸씩 채워지고, 엑셀·시트에서 주소·옵션·수량·판매가·마진 칸을 이 순서로 <b class="o">같이 복사해 붙여넣으면</b> 칸마다 나뉘어 들어갑니다 · 5개마다 한 묶음(파란 줄) — <b>① 1~5</b> · <b>② 6~10</b> · <b>③ 11~15</b> · <b>④ 16~20</b></div>
     <textarea id="bi-text" rows="6" style="width:100%; display:none;" placeholder="1688 상품 페이지에서 Ctrl+A(전체 선택) → Ctrl+C 복사한 내용을 여기에 붙여넣기 (Ctrl+V)"></textarea>
     <label id="bi-over-row"><input type="checkbox" id="bi-over"> 지금 보고 있는 상품에 덮어쓰기 <span>(새로 추가하지 않음 · 상품번호와 골라 둔 사진·문구는 그대로)</span></label>
     <div id="bi-btnrow">
@@ -6017,11 +6039,11 @@ function planPool(plans, pack) {
   const mult = k > 1 ? plans.filter((p) => p.n % k === 0) : [];   // 묶음 상품은 입수 배수가 먼저 (묶음을 쪼개 팔지 않게)
   return mult.length ? mult : plans.filter((p) => nice.has(p.n));   // 아니면 보기 좋은 수량 안에서만
 }
-function recoPlans(plans, pack) {
-  const by = {};
+function recoPlans(plans, pack, target) {   // target = 맞추려는 순마진 (12-18: 적어 둔 마진 · 없으면 판매가 단계의 목표 가운데)
+  const by = {}, tg = (p) => target || tierTarget(p.tier);
   planPool(plans, pack).filter((p) => p.ok).forEach((p) => {
-    const d = Math.abs(p.margin - tierTarget(p.tier));
-    if (!by[p.tier] || d < Math.abs(by[p.tier].margin - tierTarget(by[p.tier].tier))) by[p.tier] = p;
+    const d = Math.abs(p.margin - tg(p));
+    if (!by[p.tier] || d < Math.abs(by[p.tier].margin - tg(by[p.tier]))) by[p.tier] = p;
   });
   const cs = Object.keys(by).map(Number).sort((a, b) => a - b).map((t) => by[t]);
   if (!cs.length) return { rows: [], picks: [], score: () => 0 };
@@ -6059,6 +6081,66 @@ function bestPlan(plans, pack) {
   const pool = planPool(plans, pack);
   const r = pool.length ? pick(pool) : null;
   return r || pick(plans);
+}
+
+/* ── 12-18: 가져올 때 주소 옆에 적어 둔 수량 · 판매가 · 마진 ──
+   세 값은 서로 묶여 있다(수량과 판매가를 정하면 마진은 계산). 적은 칸은 그대로 두고 빈칸만 계산해서 채운다.
+   pin = 판매가를 정하는 방법 — { price: 적어 둔 판매가 } 또는 { margin: 그 마진에 가장 가까운 판매가 단계 } · 없으면 지금 규칙(planFor) */
+const wantNum = (v) => { const n = parseInt(String(v == null ? "" : v).replace(/[^\d]/g, ""), 10); return n > 0 ? n : 0; };
+const wantHas = (w) => !!(w && (wantNum(w.qty) || wantNum(w.price) || wantNum(w.margin)));
+function planPin(n, yuan, ship, pack, pin) {
+  if (!pin || !(pin.price || pin.margin)) return planFor(n, yuan, ship, pack);
+  const { rate, fixed, feePct, feeShip } = priceSettings();
+  const setCost = Math.round(((yuan || 0) * buyUnits(n, pack) + (ship || 0) / 2) * rate);
+  const net = (t) => Math.round(t - setCost - fixed - t * feePct / 100 - feeShip);
+  let tier = pin.price || 0;
+  if (!tier) {   // 마진에 가장 가까운 판매가 단계 (차이가 같으면 싼 쪽) — 19,900원으로도 한참 모자라면 정하지 않는다
+    tier = PRICE_TIERS.slice().sort((a, b) => (Math.abs(net(a) - pin.margin) - Math.abs(net(b) - pin.margin)) || (a - b))[0];
+    if (net(tier) < pin.margin - Math.ceil(500 * (1 - feePct / 100)))
+      return { n, setCost, fixed, tier: null, fee: 0, feeShip, margin: null, ok: false, over: true, pin: true };
+  }
+  const margin = net(tier);
+  return { n, setCost, fixed, tier, fee: Math.round(tier * feePct / 100), feeShip, margin, ok: margin > 0, over: false, pin: true };
+}
+/* 적어 둔 값 w = { qty, price, margin } 으로 구성을 정한다 → { plan, pin, diff } · 맞출 수 없으면 { fail: true } · 적은 값이나 원가가 없으면 null */
+function wantPick(w, yuan, ship, pack) {
+  const q = wantNum(w && w.qty), pr = wantNum(w && w.price), mg = wantNum(w && w.margin);
+  if (!(q || pr || mg) || !(yuan > 0)) return null;
+  const pin = pr ? { price: pr } : (mg ? { margin: mg } : null);
+  const k = packOf(pack), ns = [];
+  if (k > 1) { for (let n = k; n <= 100; n += k) ns.push(n); }   // 묶음 상품은 입수 배수에서
+  const pool = ns.length ? ns : NICE_QTY;
+  let pl = null;
+  if (q) pl = planPin(q, yuan, ship, pack, pin);
+  else if (pr) {   // 판매가(+마진) → 수량을 고른다: 적어 둔 마진(없으면 그 판매가의 목표 순마진)에 가장 가까운 수량
+    const tg = mg || tierTarget(pr);
+    pl = pool.map((n) => planPin(n, yuan, ship, pack, pin)).filter((p) => p.margin > 0)
+      .sort((a, b) => (Math.abs(a.margin - tg) - Math.abs(b.margin - tg)) || (a.n - b.n))[0] || null;
+  } else {   // 마진만 → 그 마진이 나오는 구성 중 점수가 가장 높은 것 (지금의 제안 방식 그대로)
+    const half = Math.ceil(500 * (1 - priceSettings().feePct / 100)), plans = [];
+    for (let n = 1; n <= 100; n++) { const p = planPin(n, yuan, ship, pack, pin); if (p.over) break; plans.push(p); }
+    const near = plans.filter((p) => Math.abs(p.margin - mg) <= half);
+    pl = recoPlans(near.length ? near : plans, pack, mg).picks[0] || near[0] || null;
+  }
+  if (!pl || pl.over || !(pl.margin > 0)) return { fail: true };
+  return { plan: pl, pin, diff: q && pr && mg ? pl.margin - mg : 0 };
+}
+function wantPinText(w) {   // 「수량 10개 · 판매가 13,900원」
+  const q = wantNum(w && w.qty), p = wantNum(w && w.price), m = wantNum(w && w.margin), a = [];
+  if (q) a.push(`수량 ${q}개`);
+  if (p) a.push(`판매가 ${p.toLocaleString()}원`);
+  if (m) a.push(`마진 ${m.toLocaleString()}원`);
+  return a.join(" · ");
+}
+function wantPinNames(w) { return [wantNum(w && w.qty) ? "수량" : "", wantNum(w && w.price) ? "판매가" : "", wantNum(w && w.margin) ? "마진" : ""].filter(Boolean); }
+const wantRo = (word) => (/[가-힣]$/.test(word) && (word.charCodeAt(word.length - 1) - 0xac00) % 28 ? "으로" : "로");   // 받침이 있으면 「으로」
+const planText = (pl) => `${pl.n}개 · 판매가 ${(pl.tier || 0).toLocaleString()}원 · 순마진 ${(pl.margin || 0).toLocaleString()}원`;
+const wantDiffText = (d) => (d < 0 ? `적은 마진보다 ${(-d).toLocaleString()}원 적음` : (d > 0 ? `적은 마진보다 ${d.toLocaleString()}원 많음` : ""));
+/* 가져올 때의 원가 기준 — 판매가 계산 창과 같게: 적어 둔 옵션을 찾았으면 그 옵션들 중, 아니면 옵션 짝 중 가장 비싼 값 (없으면 기본 단가) */
+function wantYuan(p) {
+  const fb = p.priceYuan || 0, m = wantMatch(p);
+  const a = m.rows.length ? m.rows.map((x) => skuPrice(x, fb).v) : optMapOf(p).map((o) => o.price);
+  return Math.max(0, ...a.map((v) => +v || 0)) || fb;
 }
 
 /* --- AI 추출 --- */
@@ -6274,7 +6356,7 @@ function mxRender() {
   const p = current || {};
   const priceEl = $("#mx-price");
   if (p.priceYuan) {
-    const pl = planFor(mixTotal(st.counts), p.priceYuan, p.shipYuan || 0, p.milkrun || 0);
+    const pl = planPin(mixTotal(st.counts), p.priceYuan, p.shipYuan || 0, p.milkrun || 0, p.pricePin);
     priceEl.innerHTML = `판매가 <b>${pl.tier.toLocaleString()}원</b> · 예상 순마진 <b>${pl.margin.toLocaleString()}원</b>`
       + (pl.ok ? "" : ' <span style="color:#e14b4a;">(순마진 범위 밖)</span>');
   } else {
@@ -6295,7 +6377,7 @@ $("#mx-apply").addEventListener("click", () => {
   current.qty = total + "개";
   current.comp = comp;
   delete current.sellPrices;
-  if (current.priceYuan) current.sellPrice = planFor(total, current.priceYuan, current.shipYuan || 0, current.milkrun || 0).tier;
+  if (current.priceYuan) current.sellPrice = planPin(total, current.priceYuan, current.shipYuan || 0, current.milkrun || 0, current.pricePin).tier || current.sellPrice;
   updateOptionSlots();
   applyMainCaptions();
   refreshQtyBadges();
@@ -6517,8 +6599,9 @@ async function biStatus() {
   if (rb) rb.addEventListener("click", () => biStatus());
   return p;
 }
-function biSaveRest(list) {   // 남은 줄 — 「주소[탭]원하는 옵션」 으로 적어 둔다 (옵션이 없으면 주소만 · 예전 형식 그대로)
-  const lines = (list || []).map((x) => (typeof x === "string" ? x : x.url + (x.opt ? "\t" + x.opt : "")));
+function biSaveRest(list) {   // 남은 줄 — 「주소[탭]원하는 옵션[탭]수량[탭]판매가[탭]마진」 으로 적어 둔다 (뒤의 빈칸은 뺀다 · 옵션이 없으면 주소만 · 예전 형식 그대로)
+  const tail = (x) => { const a = [x.opt || "", wantNum(x.qty) || "", wantNum(x.price) || "", wantNum(x.margin) || ""]; while (a.length && !a[a.length - 1]) a.pop(); return a.length ? "\t" + a.join("\t") : ""; };
+  const lines = (list || []).map((x) => (typeof x === "string" ? x : x.url + tail(x)));
   try { if (lines.length) localStorage.setItem("bi_rest", lines.join("\n")); else localStorage.removeItem("bi_rest"); } catch (_) {}
 }
 $("#btn-1688-batch").addEventListener("click", () => {
@@ -6604,25 +6687,43 @@ function biFailBox(busy, okN) {
     + `<div class="bb"><button type="button" class="btn re" id="bi-retry-all">실패한 ${n}개 다시 시도</button><button type="button" class="btn" id="bi-fail-go">${goLbl}</button></div>`
     + `<div class="sm">${got ? "[계속]을" : "[주소 되돌리기]를"} 누르면 실패한 주소 ${n}개(적어 둔 옵션 포함)는 입력칸에 되돌려 둡니다.</div>`;
 }
+const biFailItem = (x) => Object.assign({}, x.it, { url: x.url, opt: x.opt });   // 실패 줄 → 입력칸 한 줄 (수량·판매가·마진 포함)
 function biRestSync() {   // 창을 닫거나 새로 고쳐도 주소는 남게 — AI 정리 실패한 줄 + 중단돼 남은 줄
-  biSaveRest(biFails.map((x) => ({ url: x.url, opt: x.opt })).concat(biRestKeep));
+  biSaveRest(biFails.map(biFailItem).concat(biRestKeep));
 }
 /* 수집해 온 내용(f) + AI 정리 결과(d) → 상품으로. 일괄 가져오기와 [다시 시도] 가 같이 쓴다 → { pi(상품 번호 · 못 넣으면 -1), prod, plan, wn } */
-function biAddProduct(d, f, url, opt, over) {
+function biAddProduct(d, f, url, it, over) {   // it = 그 줄에 적어 둔 값 { opt, qty, price, margin } (예전처럼 옵션 글만 줘도 된다)
+  const w = typeof it === "string" ? { opt: it } : (it || {});
   d.milkrun = 0;
   if (!(Array.isArray(d.optionPairs) && d.optionPairs.length)) d.optionCn = optCnFromImages(f.images);
   d._sku = f.sku || null;
-  const plan = d.priceYuan ? bestPlan(calcPlans(d.priceYuan, d.shipYuan || 0, 0)) : null;
+  let plan = d.priceYuan ? bestPlan(calcPlans(d.priceYuan, d.shipYuan || 0, 0)) : null;
   d._plan = plan; d._mixCounts = null;
-  const prod = extractToProduct(d, url);
-  prod.want = opt ? { text: opt } : null;   // 12-10: 주소 옆에 적어 둔 「원하는 옵션」 (덮어쓰기면 예전 것은 지운다)
-  const wn = prod.want ? wantMatch(prod).rows.length : 0;
+  let prod = extractToProduct(d, url);
+  // 12-10: 주소 옆에 적어 둔 「원하는 옵션」 · 12-18: 수량 · 판매가 · 마진 (덮어쓰기면 예전 것은 지운다)
+  const want = (w.opt || wantHas(w)) ? { text: w.opt || "" } : null;
+  if (want) ["qty", "price", "margin"].forEach((k) => { if (wantNum(w[k])) want[k] = wantNum(w[k]); });
+  prod.want = want;
+  let pick = null;
+  if (wantHas(want)) {   // 적어 둔 값으로 수량·판매가를 정해 둔다 (판매가 계산 창을 열 때 그 창의 원가로 한 번 더 맞춘다)
+    pick = wantPick(want, wantYuan(prod), d.shipYuan || 0, 0);
+    if (pick && pick.plan) {
+      plan = pick.plan;
+      d._plan = plan;
+      prod = extractToProduct(d, url);
+      prod.want = want;
+      want.pick = { n: plan.n, tier: plan.tier, margin: plan.margin, diff: pick.diff || 0 };
+    } else if (pick && pick.fail) want.fail = true;
+  }
+  prod.pricePin = pick && pick.plan && pick.pin ? Object.assign({}, pick.pin) : null;   // 판매가를 정한 방법 (판매가 계산 창·구성 조정에서 그대로)
+  const wn = want && want.text ? wantMatch(prod).rows.length : 0;
   const pi = addOrOverwrite(prod, cleanCands((f.images || []).map((im) => ({ u: im.u, kind: im.kind, label: im.label || "" }))), over);
-  return { pi, prod, plan, wn };
+  return { pi, prod, plan, wn, pick, want };
 }
 function biOkMsg(r, f) {
   const plan = r.plan;
-  return `완료 — ${r.prod.name.slice(0, 24)}${f.human ? " (슬라이더 통과)" : ""}${plan ? ` · ${plan.n}개 ${plan.tier.toLocaleString()}원 · 순마진 ${plan.margin.toLocaleString()}원${plan.warn ? " ⚠범위밖" : ""}` : ""}${r.wn ? ` · 적어 둔 옵션 ${r.wn}개 선정` : ""}`;
+  return `완료 — ${r.prod.name.slice(0, 24)}${f.human ? " (슬라이더 통과)" : ""}${plan ? ` · ${plan.n}개 ${plan.tier.toLocaleString()}원 · 순마진 ${plan.margin.toLocaleString()}원${plan.warn ? " ⚠범위밖" : ""}` : ""}${r.wn ? ` · 적어 둔 옵션 ${r.wn}개 선정` : ""}`
+    + (r.pick && r.pick.plan ? ` · 적어 둔 ${wantPinNames(r.want).join("·")} 반영` : (r.pick && r.pick.fail ? " · 적어 둔 값으로는 맞출 수 없어 자동 제안" : ""));
 }
 /* 작업 파일 자동 저장 (구글 드라이브 폴더) — 진행 목록에 한 줄. 다시 시도 뒤에 또 저장하면 그 줄을 바꾼다 */
 async function biAutoSave(n) {
@@ -6652,8 +6753,8 @@ function biFailsDrop() {
   const n = biFails.length;
   if (!n) return 0;
   const seen = {};
-  const all = biFails.map((x) => ({ url: x.url, opt: x.opt })).concat(biRowsGet())
-    .filter((x) => { const k = x.url + "\t" + (x.opt || ""); if (seen[k]) return false; seen[k] = true; return true; });
+  const all = biFails.map(biFailItem).concat(biRowsGet())
+    .filter((x) => { const k = [x.url, x.opt || "", wantNum(x.qty), wantNum(x.price), wantNum(x.margin)].join("\t"); if (seen[k]) return false; seen[k] = true; return true; });
   biFails.forEach((x) => biRow(x.i, x.url, "err", "AI 정리 실패", `<span class="why">주소를 입력칸에 되돌려 두었습니다</span>`));
   biFails = [];
   biRestKeep = all.slice(0, 20);
@@ -6698,7 +6799,7 @@ async function biRetry(list) {
       let d = null;
       try { d = await extract1688Retry(x.f.text, (t) => biRow(x.i, x.url, "run", `AI 정리 다시 시도 중 (${t}/${BI_AI_TRIES})`)); } catch (e) { x.why = (e && e.message) || "AI 정리 실패"; }
       if (!d) { biFailRow(x); continue; }
-      const r = biAddProduct(d, x.f, x.url, x.opt, x.over);
+      const r = biAddProduct(d, x.f, x.url, x.it || x.opt, x.over);
       if (r.pi < 0) { x.why = "상품 한도(20개)라 추가하지 못함"; biFailRow(x); break; }
       biFails.splice(biFails.indexOf(x), 1);
       biNew.push(r.pi);
@@ -6733,33 +6834,49 @@ $("#bi-rows").innerHTML = Array.from({ length: 20 }, (_, i) => {
   const n = i + 1;
   return `<div class="r${Math.ceil(n / 5) % 2 ? "" : " g2"}${n % 5 === 0 ? " end" : ""}"><div class="n">${n}</div>`
     + `<input class="bu" type="text" spellcheck="false" autocomplete="off"${n === 1 ? ' placeholder="1688 상품 주소 붙여넣기 — 예) https://detail.1688.com/offer/123456789.html"' : ""}>`
-    + `<input class="bo" type="text" spellcheck="false" autocomplete="off"></div>`;
+    + `<input class="bo" type="text" spellcheck="false" autocomplete="off">`
+    + ["bq", "bp", "bm"].map((c) => `<input class="${c}" type="text" inputmode="numeric" spellcheck="false" autocomplete="off">`).join("") + `</div>`;   // 12-18: 수량 · 판매가 · 마진
 }).join("");
+const BI_COLS = ["bu", "bo", "bq", "bp", "bm"];   // 주소 · 원하는 옵션 · 수량 · 판매가 · 마진
+const biNumFmt = (v, comma) => { const n = wantNum(v); return n ? (comma ? n.toLocaleString() : String(n)) : ""; };
 function biRowEls() { return $$("#bi-rows .r"); }
 /* 「주소[탭]옵션」 한 줄 → { url, opt } — 작업 문서에서 두 칸을 같이 복사한 모양 (칸 순서는 상관없다) */
 function biLineParse(line) {
   const cells = String(line || "").split("\t").map((v) => v.trim());
   const ui = cells.findIndex((c) => /1688\.com/.test(c));
-  if (ui < 0) return { url: "", opt: "" };
-  return { url: cells[ui], opt: cells.find((c, i) => i !== ui && c && !/^https?:\/\//i.test(c)) || "" };
+  if (ui < 0) return { url: "", opt: "", qty: "", price: "", margin: "" };
+  // 12-18: 주소가 첫 칸이면 그 뒤로 [옵션][수량][판매가][마진] 순서 · 주소가 뒤에 있으면 예전처럼 옵션 칸만 찾는다
+  if (ui === 0) { const o = cells[1] || ""; return { url: cells[0], opt: /^https?:\/\//i.test(o) ? "" : o, qty: cells[2] || "", price: cells[3] || "", margin: cells[4] || "" }; }
+  return { url: cells[ui], opt: cells.find((c, i) => i !== ui && c && !/^https?:\/\//i.test(c)) || "", qty: "", price: "", margin: "" };
 }
 /* 주소가 든 줄만 위에서부터 — { url, opt } */
 function biRowsGet() {
-  return biRowEls().map((r) => ({ url: r.querySelector(".bu").value.trim(), opt: r.querySelector(".bo").value.trim() })).filter((x) => /1688\.com/.test(x.url));
+  const v = (r, c) => r.querySelector("." + c).value.trim();
+  return biRowEls().map((r) => ({ url: v(r, "bu"), opt: v(r, "bo"), qty: v(r, "bq"), price: v(r, "bp"), margin: v(r, "bm") })).filter((x) => /1688\.com/.test(x.url));
 }
 /* 위에서부터 채운다 — 「주소[탭]옵션」 글이나 { url, opt } */
 function biRowsSet(list) {
   const items = (list || []).map((x) => (typeof x === "string" ? biLineParse(x) : x)).filter((x) => x && x.url);
-  biRowEls().forEach((r, i) => { const it = items[i] || {}; r.querySelector(".bu").value = it.url || ""; r.querySelector(".bo").value = it.opt || ""; });
+  biRowEls().forEach((r, i) => {
+    const it = items[i] || {};
+    r.querySelector(".bu").value = it.url || ""; r.querySelector(".bo").value = it.opt || "";
+    r.querySelector(".bq").value = biNumFmt(it.qty, false); r.querySelector(".bp").value = biNumFmt(it.price, true); r.querySelector(".bm").value = biNumFmt(it.margin, true);
+  });
   biCountRefresh();
 }
 function biUrlLines() { return biRowsGet().map((x) => x.url); }
 /* 지금 넣은 주소 개수 — 1688 주소가 든 줄만 센다 · 옵션을 적은 칸은 주황으로 */
-function biHeadAlign() {   // 12-11: 제목 「원하는 옵션」 을 옵션 칸 왼쪽 끝에 (목록 스크롤바 폭만큼 칸이 밀리므로 화면에서 재서 맞춘다)
-  const h = $("#bi-head"), h1 = $("#bi-head .h1"), bo = $("#bi-rows .bo");
-  if (!h || !h1 || !bo) return;
-  const a = h.getBoundingClientRect(), b = bo.getBoundingClientRect();
-  if (b.width > 0 && b.left > a.left) h1.style.width = Math.round(b.left - a.left) + "px";
+function biHeadAlign() {   // 12-11: 제목을 칸 왼쪽 끝에 (목록 스크롤바 폭만큼 칸이 밀리므로 화면에서 재서 맞춘다) · 12-18: 수량 · 판매가 · 마진도
+  const h = $("#bi-head"), r = $("#bi-rows .r");
+  if (!h || !r) return;
+  const a = h.getBoundingClientRect().left, L = (c) => r.querySelector(c).getBoundingClientRect();
+  const bo = L(".bo");
+  if (!(bo.width > 0 && bo.left > a)) return;
+  const bq = L(".bq").left, bp = L(".bp").left, bm = L(".bm").left;
+  $("#bi-head .h1").style.width = Math.round(bo.left - a) + "px";
+  $("#bi-head .h2").style.width = Math.round(bq - bo.left) + "px";
+  $("#bi-head .hq").style.width = Math.round(bp - bq) + "px";
+  $("#bi-head .hp").style.width = Math.round(bm - bp) + "px";
 }
 window.addEventListener("resize", biHeadAlign);
 function biCountRefresh() {
@@ -6769,12 +6886,19 @@ function biCountRefresh() {
     r.classList.toggle("has", has);
     o.classList.toggle("on", !!o.value.trim());
     o.placeholder = has ? BI_OPT_PH : "";
+    ["bq", "bp", "bm"].forEach((c) => { const e = r.querySelector("." + c); e.classList.toggle("on", !!e.value.trim()); e.placeholder = has ? "자동" : ""; });
   });
   const n = biUrlLines().length, c = $("#bi-count");
   c.textContent = `${n} / 20개`;
   c.classList.toggle("over", n > 20);
 }
 $("#bi-rows").addEventListener("input", biCountRefresh);
+$("#bi-rows").addEventListener("change", (e) => {   // 12-18: 수량 · 판매가 · 마진은 숫자만 (13900 → 13,900 · 숫자가 아니면 비움)
+  const c = ["bq", "bp", "bm"].find((k) => e.target.classList && e.target.classList.contains(k));
+  if (!c) return;
+  e.target.value = biNumFmt(e.target.value, c !== "bq");
+  biCountRefresh();
+});
 $("#bi-clear").addEventListener("click", () => { if (biRunning) return; biRowsSet([]); biRestKeep = []; biRestSync(); $("#bi-start").textContent = "가져오기 시작"; const f = $("#bi-rows .bu"); if (f) f.focus(); });
 /* 여러 줄·여러 칸을 붙여넣으면 그 줄부터 아래로 한 줄씩 나눠 넣는다 */
 $("#bi-rows").addEventListener("paste", (e) => {
@@ -6792,12 +6916,18 @@ $("#bi-rows").addEventListener("paste", (e) => {
       if (k >= rows.length) { cut++; return; }
       rows[k].querySelector(".bu").value = x.url;
       rows[k].querySelector(".bo").value = x.opt;
+      rows[k].querySelector(".bq").value = biNumFmt(x.qty, false);
+      rows[k].querySelector(".bp").value = biNumFmt(x.price, true);
+      rows[k].querySelector(".bm").value = biNumFmt(x.margin, true);
       k++;
     });
-  } else if (inp.classList.contains("bo")) {   // 옵션 칸에 옵션만 여러 줄: 줄 맞춰 아래로 (빈 줄은 빈칸)
+  } else if (!inp.classList.contains("bu")) {   // 옵션·수량·판매가·마진 칸에 여러 줄(여러 칸): 그 칸부터 오른쪽·아래로 줄 맞춰 (빈 줄은 빈칸)
+    const cols = BI_COLS.slice(1), c0 = Math.max(0, cols.findIndex((c) => inp.classList.contains(c)));
     lines.forEach((ln) => {
       if (k >= rows.length) { if (ln.trim()) cut++; return; }
-      rows[k].querySelector(".bo").value = (ln.split("\t").map((v) => v.trim()).find(Boolean) || "");
+      const cells = ln.split("\t").map((v) => v.trim()), one = cells.filter(Boolean);
+      if (c0 === 0 && one.length <= 1) rows[k].querySelector(".bo").value = one[0] || "";   // 옵션만 한 칸씩 (예전과 같게)
+      else cells.forEach((v, j) => { const c = cols[c0 + j]; if (c) rows[k].querySelector("." + c).value = c === "bo" ? v : biNumFmt(v, c !== "bq"); });
       k++;
     });
   } else { toast("붙여넣은 내용에 1688 주소가 없습니다"); return; }
@@ -6810,7 +6940,7 @@ $("#bi-rows").addEventListener("keydown", (e) => {
   if (!inp || e.isComposing || (e.key !== "Enter" && e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
   const rows = biRowEls(), i = rows.indexOf(inp.closest(".r")), to = rows[i + (e.key === "ArrowUp" ? -1 : 1)];
   e.preventDefault();
-  if (to) to.querySelector(inp.classList.contains("bo") ? ".bo" : ".bu").focus();
+  if (to) to.querySelector("." + (BI_COLS.find((c) => inp.classList.contains(c)) || "bu")).focus();
 });
 let biTab = "url";   // url = 주소로 · text = 페이지 본문
 function biTabSet(t) {
@@ -6944,10 +7074,10 @@ $("#bi-start").addEventListener("click", async () => {
     try { d = await extract1688Retry(f.text, (t) => row(i, "run", `AI 정리 다시 시도 중 (${t}/${BI_AI_TRIES}) — 1688 은 다시 열지 않습니다`)); } catch (e) { why = (e && e.message) || "AI 정리 실패"; }
     if (!d) {   // 12-15: 읽어 온 내용(f)을 들고 있다가, 끝난 뒤 [다시 시도] 로 AI 정리만 다시
       stat.ai++;
-      biFails.push({ i, url: urls[i], opt: items[i].opt || "", over, f, why });
+      biFails.push({ i, url: urls[i], opt: items[i].opt || "", it: items[i], over, f, why });
       biRow(i, urls[i], "err", "AI 정리 실패", `<span class="why">${escH(why)} · 수집이 끝나면 다시 시도할 수 있습니다</span>`);
     } else {
-      const r = biAddProduct(d, f, urls[i], items[i].opt, over);
+      const r = biAddProduct(d, f, urls[i], items[i], over);
       if (r.pi < 0) break;
       biNew.push(r.pi);
       if (firstNew < 0) firstNew = r.pi;
@@ -7085,6 +7215,7 @@ window.openCalcModal = () => {
   skuRender();
   const q0 = qtyNum(rv("qty"));
   if (q0) caState.sel = { n: q0 };   // 상품에 적어 둔 수량 그대로 (계산이 안 되면 caCalc 이 제안으로 돌린다)
+  if (current.pricePin && (current.pricePin.price || current.pricePin.margin)) { caState.pin = Object.assign({}, current.pricePin); caState.pinN = q0 || 0; }   // 12-18: 직접 정한 판매가는 다시 열어도 그대로
   cnGridRender();
   caCalc();
   $("#calcmodal").classList.add("open");
@@ -7127,6 +7258,18 @@ function caMixSync() {
     (cnt) => `옵션 ${mixOptString(colors, cnt)} · 구성 ${mixCompString(colors, cnt)} (${mixTotal(cnt)}개)`,
     (c) => { const tr = cnRowMap()[c]; return tr ? packOf(cnVal(tr, "pk")) : 1; });
 }
+/* 12-18: 가져올 때 적어 둔 수량·판매가·마진으로 정한 값이라는 안내 (판매가 계산 창 초록 상자 아래) */
+function caPinNote(st) {
+  let h = "";
+  if (st.sel && ((st.wantNote && st.wantSel === st.sel.n) || st.sel.pin)) {
+    const t = st.wantNote && st.wantSel === st.sel.n ? st.wantNote
+      : (st.pin && st.pin.price ? `적어 둔 판매가 ${st.pin.price.toLocaleString()}원 그대로입니다 — 순마진은 계산한 값`
+        : `적어 둔 마진 ${(st.pin.margin || 0).toLocaleString()}원에 가장 가까운 판매가입니다`);
+    h += `<div class="pinnote">${escH(t)} · 아래 표에서 다른 줄을 누르면 지금 규칙대로 돌아갑니다</div>`;
+  }
+  if (st.pinFail) h += `<div class="pinnote no">가져올 때 적어 둔 ${escH(st.pinFail)}${wantRo(st.pinFail.replace(/[^가-힣]+$/, ""))}는 맞출 수 없어(남는 것이 없거나 2만 원 미만 판매가로 안 됨) 자동 제안으로 두었습니다</div>`;
+  return h;
+}
 function caCalc() {
   const st = cnState();
   if (!st) return;
@@ -7143,9 +7286,11 @@ function caCalc() {
     return;
   }
   st.plans = calcPlans(eff.yuan, ship, eff.pack);
-  if (st.mix && st.mixCounts && mixTotal(st.mixCounts) > 0) st.sel = planFor(mixTotal(st.mixCounts), eff.yuan, ship, eff.pack);
-  else if (eff.set && eff.n && st.selBy !== "user") st.sel = planFor(eff.n, eff.yuan, ship, eff.pack);   // 구성품을 묶은 옵션은 구성품 개수 합이 곧 구성 수량
-  else if (st.sel && st.sel.n) st.sel = planFor(st.sel.n, eff.yuan, ship, eff.pack);
+  const cp = (n) => planPin(n, eff.yuan, ship, eff.pack, st.pin);   // 12-18: 판매가를 직접 정한 상품(st.pin)은 그 판매가로
+  if (st.mix && st.mixCounts && mixTotal(st.mixCounts) > 0) st.sel = cp(mixTotal(st.mixCounts));
+  else if (eff.set && eff.n && st.selBy !== "user") st.sel = cp(eff.n);   // 구성품을 묶은 옵션은 구성품 개수 합이 곧 구성 수량
+  else if (st.sel && st.sel.n) st.sel = cp(st.sel.n);
+  else if (st.pin && st.pinN) st.sel = cp(st.pinN);
   else st.sel = bestPlan(st.plans, eff.pack);
   st.per = null;
   if (cnPerOn()) {   // 11-26: 옵션마다 구성 수량을 따로 적은 상품 — 판매가도 옵션마다
@@ -7179,14 +7324,17 @@ function caCalc() {
   card.innerHTML = `${st.sel.n}개 구성 · 판매가 <b>${st.sel.tier.toLocaleString()}원</b>`
     + `${st.sel.n > 1 ? ` · 개당 ${Math.round(st.sel.tier / st.sel.n).toLocaleString()}원` : ""}`
     + ` · 예상 순마진 <b>${st.sel.margin.toLocaleString()}원</b>`
-    + (st.sel.ok ? "" : ' <span style="font-weight:700">(목표 순마진 범위 밖)</span>');
+    + (st.sel.ok ? "" : (st.sel.pin ? ' <span style="font-weight:700">(남는 것이 없습니다 — 판매가·수량을 확인해 주세요)</span>' : ' <span style="font-weight:700">(목표 순마진 범위 밖)</span>'))
+    + caPinNote(st);
   tbl.style.display = "table";
   // 11-26: 표에는 19,900원까지 판매가 단계마다 추천 구성 1줄씩(최대 7줄)만 — [수량 전부 보기] 를 누르면 수량을 전부 나열
   const reco = recoPlans(st.plans, eff.pack);
   const pickNs = reco.picks.map((p) => p.n), recoNs = new Set(reco.rows.map((p) => p.n));
   const showAll = !!st.planMore || !reco.rows.length;
-  const list = showAll ? st.plans : st.plans.filter((p) => recoNs.has(p.n) || (st.sel && p.n === st.sel.n));   // 직접 적은 수량은 줄을 함께 보여 준다
-  const judge = (p) => { const i = pickNs.indexOf(p.n); return i >= 0 ? (pickNs.length > 1 ? `제안 ${i + 1}` : "제안") : (recoNs.has(p.n) ? "추천" : (p.ok ? "가능" : "범위 밖")); };
+  let list = showAll ? st.plans : st.plans.filter((p) => recoNs.has(p.n) || (st.sel && p.n === st.sel.n));   // 직접 적은 수량은 줄을 함께 보여 준다
+  const mine = (p) => !!(st.sel && p.n === st.sel.n && (st.sel.pin || st.wantSel === p.n));   // 12-18: 가져올 때 적어 둔 값으로 정한 줄
+  if (st.sel && st.sel.pin) list = list.filter((p) => p.n !== st.sel.n).concat([st.sel]).sort((a, b) => a.n - b.n);   // 그 줄은 적어 둔 판매가로 보여 준다
+  const judge = (p) => { if (mine(p)) return '<b class="pinj">적어 둔 값</b>'; const i = pickNs.indexOf(p.n); return i >= 0 ? (pickNs.length > 1 ? `제안 ${i + 1}` : "제안") : (recoNs.has(p.n) ? "추천" : (p.ok ? "가능" : "범위 밖")); };
   tbl.classList.remove("showmore");
   tbl.innerHTML = `<tr><th>수량</th><th>세트 원가</th><th>판매가</th><th>개당 판매가</th><th>순마진</th><th>판정</th></tr>` +
     list.map((p) => `<tr data-n="${p.n}" class="${st.sel && p.n === st.sel.n ? "sel" : (p.ok ? "" : "bad")}${pickNs.indexOf(p.n) >= 0 ? " pick" : ""}"${recoNs.has(p.n) ? ` title="추천 점수 ${Math.round(reco.score(p.n))}점 (순마진 · 개당 판매가 · 판매가 부담)"` : ""}>
@@ -7252,6 +7400,8 @@ $("#ca-plans").addEventListener("click", (e) => {
   if (st && e.target.closest("tr.moretg")) { st.planMore = !st.planMore; caCalc(); return; }   // 더 보기 / 접기
   const tr = e.target.closest("tr[data-n]");
   if (!tr || !st) return;
+  if (st.sel && st.sel.n === +tr.dataset.n && (st.sel.pin || st.wantSel === st.sel.n)) return;   // 적어 둔 값 줄을 다시 눌러도 그대로
+  st.pin = null; st.pinN = 0; st.wantSel = 0; st.wantNote = ""; st.pinFail = "";   // 12-18: 다른 줄을 고르면 지금 규칙대로
   st.sel = { n: +tr.dataset.n };
   st.selBy = "user";   // 직접 고른 수량은 그대로 둔다
   st.mixCounts = null;
@@ -7315,22 +7465,48 @@ function wantMatch(p) {
 }
 /* 판매가 계산 창을 열 때 — 적어 둔 옵션을 찾았으면 파란 목록에 체크해 두고 안내한다 ([적용] 하기 전까지는 열 때마다) */
 function wantApply() {
-  const p = current;
-  if (!p || !p.want || !p.want.text || p.want.done || !skuData()) return false;
-  const m = wantMatch(p), sk = skuState();
-  if (!m.rows.length || !sk) return false;
-  m.rows.forEach((x) => { sk.on[skuKey(x)] = true; });
-  sk.lastApplied = cnHost().opt;   // AI 가 적어 둔 옵션 이름을 '직접 쓴 이름'으로 보지 않게 — 고른 옵션의 이름으로 새로 적는다
-  skuApply();
-  wantPopup(p, m);
+  const p = current, w = p && p.want;
+  if (!w || w.done) return false;
+  let m = null;
+  if (w.text && skuData()) {
+    const mm = wantMatch(p), sk = skuState();
+    if (mm.rows.length && sk) {
+      mm.rows.forEach((x) => { sk.on[skuKey(x)] = true; });
+      sk.lastApplied = cnHost().opt;   // AI 가 적어 둔 옵션 이름을 '직접 쓴 이름'으로 보지 않게 — 고른 옵션의 이름으로 새로 적는다
+      skuApply();
+      m = mm;
+    }
+  }
+  const pin = wantPinApply(w);   // 12-18: 적어 둔 수량 · 판매가 · 마진 (옵션을 고른 뒤의 원가로)
+  if (!m && !(pin && pin.plan)) return false;   // 못 찾았거나 맞출 수 없으면 안내 창 없이 (맞출 수 없는 값은 초록 상자 아래에 빨간 글씨로)
+  wantPopup(p, m, pin);
   return true;
 }
-function wantPopup(p, m) {
+/* 적어 둔 수량·판매가·마진 → 판매가 계산 창의 선택으로. → { plan, pin, diff } | { fail } | null(적은 값 없음 · 묶은 옵션 · 옵션별 수량) */
+function wantPinApply(w) {
+  const st = cnState();
+  if (!st || !wantHas(w) || st.mix || cnPerOn()) return null;
+  const eff = cnEff(), ship = parseFloat($("#ca-ship").value) || 0;
+  const r = wantPick(w, eff.yuan, ship, eff.pack);
+  if (!r) return null;
+  if (r.fail) { st.pinFail = wantPinText(w); st.pin = null; st.pinN = 0; st.wantSel = 0; caCalc(); return r; }   // 수량은 가져올 때의 자동 제안 그대로
+  const q = wantNum(w.qty), pr = wantNum(w.price), mg = wantNum(w.margin), d = wantDiffText(r.diff);
+  st.pin = r.pin; st.pinN = r.plan.n; st.wantSel = r.plan.n; st.pinFail = "";
+  st.wantNote = `가져올 때 적어 둔 ${wantPinText(w)}입니다` + (d ? ` (${d})` : "")
+    + (pr ? (q ? " — 순마진은 계산한 값" : " — 수량과 순마진은 계산한 값") : (mg ? (q ? " — 그 마진에 가장 가까운 판매가" : " — 그 마진에 가장 가까운 구성") : " — 판매가는 지금 규칙대로"));
+  st.sel = { n: r.plan.n }; st.selBy = "user";
+  caCalc();
+  caCompSync();   // 고른 수량을 맨 위 구성 칸에도
+  r.plan = cnState().sel || r.plan;
+  return r;
+}
+function wantPopup(p, m, pin) {
   const old = $("#wantpop");
   if (old) old.remove();
+  const ok = !!(pin && pin.plan), w = p.want || {};
   const map = optMapOf(p), fb = p.priceYuan || 0, same = (a, b) => normOpt(a) === normOpt(b);
   const seen = [], trs = [];
-  m.hits.forEach((h) => h.rows.forEach((x) => {
+  (m ? m.hits : []).forEach((h) => h.rows.forEach((x) => {
     if (seen.indexOf(x) >= 0) return;
     seen.push(x);
     const cn = (x.attrs || []).join(" > "), ko = skuKo(x, map), pr = skuPrice(x, fb);
@@ -7339,12 +7515,18 @@ function wantPopup(p, m) {
   }));
   const el = document.createElement("div");
   el.id = "wantpop";
-  el.innerHTML = `<div class="wb"><div class="wt">이 옵션으로 선정했습니다</div>`
-    + `<div class="ws">가져올 때 이 상품에 적은 옵션 — <span class="tag">${escH(m.text)}</span></div>`
-    + `<div class="wl"><table>${trs.join("")}</table></div>`
-    + (m.miss.length ? `<div class="wmiss">「${m.miss.map(escH).join("」 「")}」 은(는) 1688 옵션에서 찾지 못해 넣지 않았습니다 — 필요하면 파란 목록에서 직접 체크해 주세요.</div>` : "")
-    + `<div class="wmsg">이 옵션으로 선정 후, 수량 및 판매가를 선택해 주세요.</div>`
-    + `<div class="wn">옵션은 다시 고르지 않아도 됩니다 — 아래 <b>파란 목록</b>에 체크되어 있습니다. 바꾸려면 체크만 바꾸면 됩니다.</div>`
+  const names = (m ? ["옵션"] : []).concat(ok ? wantPinNames(w) : []), last = names[names.length - 1] || "";
+  const qtags = ok ? wantPinText(w).split(" · ").map((t) => ` <span class="tag q">${escH(t)}</span>`).join("") : "";
+  const d = ok ? wantDiffText(pin.diff) : "";
+  el.innerHTML = `<div class="wb"><div class="wt">${ok ? `적어 둔 ${names.join("·")}${wantRo(last)} 정했습니다` : "이 옵션으로 선정했습니다"}</div>`
+    + `<div class="ws">가져올 때 이 상품에 적은 ${ok ? "값" : "옵션"} —${m ? ` <span class="tag">${escH(m.text)}</span>` : ""}${qtags}</div>`
+    + (m ? `<div class="wl"><table>${trs.join("")}</table></div>` : "")
+    + (m && m.miss.length ? `<div class="wmiss">「${m.miss.map(escH).join("」 「")}」 은(는) 1688 옵션에서 찾지 못해 넣지 않았습니다 — 필요하면 파란 목록에서 직접 체크해 주세요.</div>` : "")
+    + (ok ? `<div class="wplan"><b>${pin.plan.n}개</b> 한 세트 · 판매가 <b>${(pin.plan.tier || 0).toLocaleString()}원</b> · 예상 순마진 <b>${(pin.plan.margin || 0).toLocaleString()}원</b>${d ? ` <span>(${d})</span>` : ""}</div>` : "")
+    + (pin && pin.fail ? `<div class="wfail">적어 둔 ${escH(wantPinText(w))}${wantRo(wantPinText(w).replace(/[^가-힣]+$/, ""))}는 맞출 수 없어 자동 제안으로 두었습니다 — 아래 구성 수량 표에서 골라 주세요.</div>` : "")
+    + `<div class="wmsg">${ok ? "확인 후 [적용]만 눌러 주세요." : "이 옵션으로 선정 후, 수량 및 판매가를 선택해 주세요."}</div>`
+    + `<div class="wn">${ok ? (m ? "바꾸려면 아래 <b>파란 목록</b>의 체크나 <b>구성 수량 표</b>에서 다른 줄을 고르면 됩니다." : "바꾸려면 아래 <b>구성 수량 표</b>에서 다른 줄을 고르면 됩니다.")
+      : "옵션은 다시 고르지 않아도 됩니다 — 아래 <b>파란 목록</b>에 체크되어 있습니다. 바꾸려면 체크만 바꾸면 됩니다."}</div>`
     + `<button type="button" class="wok">확인</button></div>`;
   document.body.appendChild(el);
   const close = () => { el.remove(); packPopCheck(null); };   // 닫은 뒤에 입수 확인(수량 단위가 있는 옵션)을 묻는다
@@ -7359,19 +7541,23 @@ function donePopup(idxs) {
   if (old) old.remove();
   const p = document.createElement("div");
   p.id = "donepop";
-  let nw = 0;   // 적어 둔 옵션으로 선정한 상품 수
+  let nw = 0, nq = 0;   // 적어 둔 옵션으로만 선정한 상품 수 · 적어 둔 값으로 수량·판매가까지 정해 둔 상품 수
   const rows = list.map((i, n) => {
     const pr = products[i];
     const cnt = pr.sku1688 && Array.isArray(pr.sku1688.list) ? pr.sku1688.list.length : 0;
     const m = wantMatch(pr), map = optMapOf(pr);
-    if (m.rows.length) nw++;
+    const w = pr.want || {}, pk = !w.done && wantHas(w) ? w.pick : null, dt = pk ? wantDiffText(pk.diff) : "";
+    if (pk) nq++; else if (m.rows.length) nw++;
     const nm = m.rows.slice(0, 4).map((x) => { const cn = (x.attrs || []).join(">"), ko = skuKo(x, map); return ko && normOpt(ko) !== normOpt(cn) ? `${ko}(${cn})` : cn; });
     return `<div>${n + 1}. ${escH((pr.name || "상품").slice(0, 28))} — `
       + (cnt ? `<b>1688 옵션 ${cnt}개</b>` : `<span class="no">1688 옵션 못 읽음</span>`) + `</div>`
-      + (m.rows.length ? `<div class="want">✔ 적어 둔 옵션 「${escH(m.text)}」 → ${escH(nm.join(" · "))}${m.rows.length > 4 ? ` 외 ${m.rows.length - 4}개` : ""} · ${m.rows.length}개로 선정</div>` : "");
+      + (m.rows.length ? `<div class="want">✔ 적어 둔 옵션 「${escH(m.text)}」 → ${escH(nm.join(" · "))}${m.rows.length > 4 ? ` 외 ${m.rows.length - 4}개` : ""} · ${m.rows.length}개로 선정</div>` : "")
+      + (pk ? `<div class="wq">✔ 적어 둔 ${escH(wantPinText(w))} → ${escH(planText({ n: pk.n, tier: pk.tier, margin: pk.margin }))}${dt ? ` <span>(${dt})</span>` : ""}</div>`
+        : (!w.done && wantHas(w) && w.fail ? `<div class="wqno">적어 둔 ${escH(wantPinText(w))}${wantRo(wantPinText(w).replace(/[^가-힣]+$/, ""))}는 맞출 수 없어 자동 제안으로 두었습니다</div>` : ""));
   }).join("");
-  p.innerHTML = `<div class="pbox${nw ? " wide" : ""}"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
+  p.innerHTML = `<div class="pbox${nw || nq ? " wide" : ""}"><div class="pt">수집 완료 — 상품 ${list.length}개를 가져왔습니다</div>`
     + `<div class="ps">이어서 <b>옵션과 판매가</b>를 정하시겠어요?<br>첫 상품부터 [판매가 계산]이 열립니다. 적용하면 다음 상품으로 넘어갑니다.</div>`
+    + (nq ? `<div class="pwant"><b>적어 둔 값으로 수량·판매가를 정해 둔 상품 ${nq}개</b> — 이 상품은 열어서 확인하고 <b>[적용]만</b> 누르면 됩니다</div>` : "")
     + (nw ? `<div class="pwant"><b>적어 둔 옵션으로 선정한 상품 ${nw}개</b> — 이 상품은 <b>수량과 판매가만</b> 선택하면 됩니다</div>` : "")
     + `<div class="plist">${rows}</div>`
     + `<div class="pbtns"><button type="button" class="pb go">판매가 계산 열기 (1/${list.length})</button>`
@@ -8331,7 +8517,8 @@ $("#ca-apply").addEventListener("click", () => {
   const useMix = st.mix && colors.length >= 2 && st.mixCounts && mixTotal(st.mixCounts) > 0;
   const eff = cnEff();
   const total = useMix ? mixTotal(st.mixCounts) : (eff.set && eff.n ? eff.n : st.sel.n);
-  const pl = planFor(total, eff.yuan, ship, eff.pack);
+  const pl = planPin(total, eff.yuan, ship, eff.pack, st.pin);
+  if (!per && pl.pin && (pl.over || !(pl.margin > 0))) { toast("적어 둔 판매가로는 남는 것이 없습니다 — 구성 수량 표에서 다른 줄을 골라 주세요"); return; }
   const changed = (k) => st.orig && tv(k) !== (st.orig[k] || "");
   if (changed("name") && tv("name")) { current.name = tv("name"); setField("#f-name", current.name); setField("#f-name2", current.name); }
   if (changed("opt") && !useMix) { current.opt = tv("opt"); setField("#f-opt", current.opt); }
@@ -8351,11 +8538,13 @@ $("#ca-apply").addEventListener("click", () => {
     setField("#f-comp", c0); current.comp = c0;
     current.sellPrices = per.map((p) => p.tier);          // 옵션 순서대로
     current.sellPrice = Math.max(...current.sellPrices);
+    delete current.pricePin;
   } else {
     setField("#f-qty", total + "개"); current.qty = total + "개";
     setField("#f-comp", comp); current.comp = comp;
     current.sellPrice = pl.tier || st.sel.tier;
     delete current.sellPrices;
+    if (st.pin && pl.pin) current.pricePin = Object.assign({}, st.pin); else delete current.pricePin;   // 12-18: 직접 정한 판매가(또는 맞추려는 마진)를 기억
   }
   updateOptionSlots();
   applyMainCaptions();
@@ -8913,7 +9102,7 @@ setTimeout(async () => {
 /* ---------- 새 버전 알림 ----------
    배포하면 version.json 의 build(만든 시각)가 올라간다. 열어 둔 탭은 옛 코드 그대로라, 옛 규칙으로 엑셀이 나오는 일을 막는다.
    확인 시점: 열 때 · 10분마다 · 다른 탭에서 돌아올 때 · 엑셀/ZIP 저장 직전. 확인을 못 하면(인터넷 끊김·파일로 연 화면) 조용히 넘어간다. */
-const APP_VER = "V1.68", APP_BUILD = "202612150712";
+const APP_VER = "V1.69", APP_BUILD = "202612180910";
 const VER_KEY = "ver_reload";
 const VER_KIND = { excel: ["상품정보 엑셀", "#btn-save-excel"], "excel-all": ["전체 엑셀", "#btn-save-excel-all"], zip: ["3종 한 번에 저장 (ZIP)", "#btn-save-all"] };
 let verNew = null, verLater = "", verStuck = false, verReloading = false, verLastCheck = 0, verBarTimer = 0;
